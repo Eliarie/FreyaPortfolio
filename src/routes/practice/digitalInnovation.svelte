@@ -82,7 +82,7 @@
         {
           title: "Part1：课程设计",
           images: [
-            { src: "/assets/D3P1.png", desc: "课程设计和实验操作步骤", class: "img-Project3", link: "/assets/D3F1.pdf"  }
+            { src: "/assets/D3P1.png", desc: "课程设计和实验操作步骤", class: "img-Project3" }
           ]
         },
       

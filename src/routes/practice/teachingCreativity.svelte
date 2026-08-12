@@ -25,14 +25,14 @@
         {
           title: "第一部分：教案和课件设计，突出数模式与民族文化的结合。",
           images: [
-            { src: "/src/assets/P1P1.png", desc: "课件展示：传统文化与数模式", class: "img-p1p1", link: "/src/assets/P1P1.pdf" },
-            { src: "/src/assets/P1P2.png", desc: "教案展示：传统文化与数模式", class: "img-p1p2", link: "/src/assets/P1P2.pdf" }
+            { src: "/assets/P1P1.png", desc: "课件展示：传统文化与数模式", class: "img-p1p1", link: "/assets/P1P1.pdf" },
+            { src: "/assets/P1P2.png", desc: "教案展示：传统文化与数模式", class: "img-p1p2", link: "/assets/P1P2.pdf" }
           ]
         },
         {
           title: "第二部分：活动执行，幼儿在游戏中体验数模式，教师个性化辅导。",
           images: [
-            { src: "/src/assets/P1L1.png", desc: "活动照片：传统文化与数模式", class: "img-p2p1" }
+            { src: "/assets/P1L1.png", desc: "活动照片：传统文化与数模式", class: "img-p2p1" }
           ]
         },
         {
@@ -57,15 +57,15 @@
         {
           title: "第一部分：前期了解",
           images: [
-            { src: "/src/assets/P2P1.jpg", desc: "学生兴趣调查", class: "img-P2P1"},
-            { src: "/src/assets/P2P2.jpg", desc: "当地党员访谈", class: "img-P2P2" }
+            { src: "/assets/P2P1.jpg", desc: "学生兴趣调查", class: "img-P2P1"},
+            { src: "/assets/P2P2.jpg", desc: "当地党员访谈", class: "img-P2P2" }
             ]
         },
         {
           title: "第二部分：活动实施",
           images: [
-            { src: "/src/assets/P2P3.jpg", desc: "电影+绘画艺术课堂", class: "img-P2P3"},
-            { src: "/src/assets/P2P4.jpg", desc: "教师与学生欣赏电影", class: "img-P2P4" }
+            { src: "/assets/P2P3.jpg", desc: "电影+绘画艺术课堂", class: "img-P2P3"},
+            { src: "/assets/P2P4.jpg", desc: "教师与学生欣赏电影", class: "img-P2P4" }
             ]
         },
       ]
@@ -190,15 +190,15 @@
               <div class="contact-qr-row">
                 <div class="contact-qr-item">
                   <div class="contact-qr-label">微信公众号</div>
-                  <img src="/src/assets/wechat_qr.jpg" alt="官方微信公众号" class="contact-qr-img" />
+                  <img src="/assets/wechat_qr.jpg" alt="官方微信公众号" class="contact-qr-img" />
                 </div>
                 <div class="contact-qr-item">
                   <div class="contact-qr-label">官方微博</div>
-                  <img src="/src/assets/weibo_qr.jpg" alt="官方微博" class="contact-qr-img" />
+                  <img src="/assets/weibo_qr.jpg" alt="官方微博" class="contact-qr-img" />
                 </div>
                 <div class="contact-qr-item">
                   <div class="contact-qr-label">官方抖音</div>
-                  <img src="/src/assets/douyin_qr.jpg" alt="官方抖音" class="contact-qr-img" />
+                  <img src="/assets/douyin_qr.jpg" alt="官方抖音" class="contact-qr-img" />
                 </div>
               </div>
             </div>

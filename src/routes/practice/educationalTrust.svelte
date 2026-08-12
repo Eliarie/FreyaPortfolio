@@ -22,14 +22,14 @@
         {
           title: "第一部分：沟通机制建设",
           images: [
-            { src: "/src/assets/P1P1.png", desc: "家校沟通平台界面", class: "img-p1p1" },
-            { src: "/src/assets/P1P2.png", desc: "家长会现场照片", class: "img-p1p2" }
+            { src: "/assets/P1P1.png", desc: "家校沟通平台界面", class: "img-p1p1" },
+            { src: "/assets/P1P2.png", desc: "家长会现场照片", class: "img-p1p2" }
           ]
         },
         {
           title: "第二部分：家校活动实践",
           images: [
-            { src: "/src/assets/P1L1.png", desc: "家校共建活动合影", class: "img-p2p1" }
+            { src: "/assets/P1L1.png", desc: "家校共建活动合影", class: "img-p2p1" }
           ]
         },
         {
@@ -55,7 +55,7 @@
         {
           title: "第一部分：开放课堂",
           images: [
-            { src: "/src/assets/P1P1.png", desc: "家长观摩课堂", class: "img-p1p1" }
+            { src: "/assets/P1P1.png", desc: "家长观摩课堂", class: "img-p1p1" }
           ]
         },
         {
@@ -201,15 +201,15 @@
     <div class="contact-qr-row">
       <div class="contact-qr-item">
         <div class="contact-qr-label">微信公众号</div>
-        <img src="/src/assets/wechat_qr.jpg" alt="官方微信公众号" class="contact-qr-img" />
+        <img src="/assets/wechat_qr.jpg" alt="官方微信公众号" class="contact-qr-img" />
       </div>
       <div class="contact-qr-item">
         <div class="contact-qr-label">官方微博</div>
-        <img src="/src/assets/weibo_qr.jpg" alt="官方微博" class="contact-qr-img" />
+        <img src="/assets/weibo_qr.jpg" alt="官方微博" class="contact-qr-img" />
       </div>
       <div class="contact-qr-item">
         <div class="contact-qr-label">官方抖音</div>
-        <img src="/src/assets/douyin_qr.jpg" alt="官方抖音" class="contact-qr-img" />
+        <img src="/assets/douyin_qr.jpg" alt="官方抖音" class="contact-qr-img" />
       </div>
     </div>
   </div>
