@@ -2,8 +2,7 @@
   // 只保留首页左侧内容相关逻辑
   // LOGO、导航栏、主内容、按钮
   import { Router, Link, Route } from 'svelte-routing';
-  import { onMount, tick } from 'svelte';
-  import { fly, scale } from 'svelte/transition';
+  import { onMount } from 'svelte';
   import Home from './routes/Home.svelte';
   import About from './routes/about.svelte';
   import Insight from './routes/insight.svelte';
@@ -31,44 +30,6 @@
     { name: '联系我', href: '/contect' }
   ] as const;
 
-  // 掉落动画内容
-  const dropLines = [
-    '傅她',
-    '⽴⾜真实场域，以教育本源为根基，创新驱动探索多元形态的幼⼉教育实践者'
-  ];
-
-
-  // 打字机动画内容
-  const typingLines = [
-    '傅她',
-    '⽴⾜真实场域，以教育本源为根基，创新驱动探索多元形态的幼⼉教育实践者'
-  ];
-  let typedTexts = ['', '']; // 每一行已打出的内容
-  let typingDone = false;    // 动画是否完成
-  let currentTypingLine = 0; // 当前打字行
-
-  // 打字机动画逻辑
-  async function typeLine(lineIdx: number) {
-    currentTypingLine = lineIdx;
-    if (lineIdx >= typingLines.length) {
-      typingDone = true;
-      return;
-    }
-    const text = typingLines[lineIdx];
-    for (let i = 1; i <= text.length; i++) {
-      typedTexts[lineIdx] = text.slice(0, i);
-      await tick();
-      await new Promise(r => setTimeout(r, 70));
-    }
-    await new Promise(r => setTimeout(r, 400));
-    typeLine(lineIdx + 1);
-  }
-
-  let showP1 = false;
-  let showP2 = false;
-  let showP3 = false;
-  let showP4 = false;
-  let showP5 = false;
 
   // 处理导航点击事件
   function navigateTo(path: string): void {
@@ -112,28 +73,23 @@
   }
 
   onMount(() => {
-    typeLine(0);
-    // 依次显示每个短语
-    setTimeout(() => showP1 = true, 300);
-    setTimeout(() => showP2 = true, 600);
-    setTimeout(() => showP3 = true, 900);
-    setTimeout(() => showP4 = true, 1200);
-    setTimeout(() => showP5 = true, 1500);
     updateTitle(window.location.pathname);
   });
 </script>
 
 <Router {url}>
-  <nav class="simple-nav" class:portfolio-nav={isPortfolioPage}>
-    <div class="nav-inner">
-      <div class="logo" class:hide-logo={isPortfolioPage}>在不确定的时代，⽤思辨与热爱，锚定幼儿教育的未来</div>
-      <div class="nav-links">
-        {#each navLinks as link}
-          <Link to={link.href}>{link.name}</Link>
-        {/each}
+  {#if url && url !== '/'}
+    <nav class="simple-nav" class:portfolio-nav={isPortfolioPage}>
+      <div class="nav-inner">
+        <div class="logo" class:hide-logo={isPortfolioPage}>在不确定的时代，⽤思辨与热爱，锚定幼儿教育的未来</div>
+        <div class="nav-links">
+          {#each navLinks as link}
+            <Link to={link.href}>{link.name}</Link>
+          {/each}
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  {/if}
 
   <main class="homepage-main">
     <Route path="/" component={Home} />
@@ -238,11 +194,22 @@
 
 /* ===================== 公共布局设置 ===================== */
 .homepage-main {
+  width: 100%;
   min-height: 100vh;
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
-  padding-top: 30px; /* 避免被导航栏遮挡 */
+  padding-top: 30px; /* 内页避免被导航栏遮挡 */
+  box-sizing: border-box;
+}
+
+.homepage-main > :global(*) {
+  width: 100%;
+}
+
+/* 探索首页没有传统导航，抵消内页预留空间。 */
+.homepage-main > :global(.exploration-page) {
+  margin-top: -30px;
 }
 .homepage-content {
   margin-top: 0px;            /* 距离顶部的距离（可调） */
