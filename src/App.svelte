@@ -18,9 +18,11 @@
   import ProfessionalVitality from './routes/practice/professionalVitality.svelte';
  
   export let url: string = '';
+  let currentPath = url;
 
   // Add reactive statement to track portfolio page
-  $: isPortfolioPage = url === '/portfolio_sum';
+  $: if (url) currentPath = url;
+  $: isPortfolioPage = currentPath === '/portfolio_sum';
 
   const navLinks = [
     { name: '主页', href: '/' },
@@ -73,12 +75,20 @@
   }
 
   onMount(() => {
-    updateTitle(window.location.pathname);
+    currentPath = window.location.pathname;
+    updateTitle(currentPath);
+    const routeWatcher = window.setInterval(() => {
+      if (currentPath !== window.location.pathname) {
+        currentPath = window.location.pathname;
+        updateTitle(currentPath);
+      }
+    }, 100);
+    return () => window.clearInterval(routeWatcher);
   });
 </script>
 
-<Router {url}>
-  {#if url && url !== '/'}
+<Router bind:url>
+  {#if currentPath && currentPath !== '/'}
     <nav class="simple-nav" class:portfolio-nav={isPortfolioPage}>
       <div class="nav-inner">
         <div class="logo" class:hide-logo={isPortfolioPage}>在不确定的时代，⽤思辨与热爱，锚定幼儿教育的未来</div>
@@ -202,11 +212,9 @@
   padding-top: 30px; /* 内页避免被导航栏遮挡 */
   box-sizing: border-box;
 }
-
 .homepage-main > :global(*) {
   width: 100%;
 }
-
 /* 探索首页没有传统导航，抵消内页预留空间。 */
 .homepage-main > :global(.exploration-page) {
   margin-top: -30px;

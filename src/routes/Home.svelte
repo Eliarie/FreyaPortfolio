@@ -91,26 +91,17 @@
     </div>
   </header>
 
-  <div class="orbit-label label-a">FIELD NOTE / 01</div>
-  <div class="orbit-label label-b">LEARNING IS MOVING</div>
-  <div class="side-note">FREYA<br />EDUCATION × AI<br />PRACTICE / RESEARCH</div>
-
   <main class="scene" aria-label="探索场">
-    <div class="scene-title">
-      <span class="eyebrow">stay curious</span>
-      <h1>先别急着<br /><em>带它走。</em></h1>
-    </div>
-
     <div class="constellation" class:pulse on:click={() => act('observe')} on:keydown={observeFromKeyboard} role="button" tabindex="0" aria-label="观察探索场">
       <div class="halo halo-one"></div>
       <div class="halo halo-two"></div>
-      {#each motes as mote}
+      {#each motes.slice(0, state.possibilities) as mote}
         <span class="mote {mote.tone}" style={`left:${mote.x}%;top:${mote.y}%;--size:${mote.size}px;--delay:${mote.delay}`}></span>
       {/each}
       {#each trail as point, i}
         <span class="trail-point" style={`left:${point.x}%;top:${point.y}%;opacity:${(i + 1) / trail.length * .42}`}></span>
       {/each}
-      <div class="learner" style={`left:${learnerX}%;top:${learnerY}%`}>
+      <div class="learner" class:hesitant={state.learnerMode === 'hesitant'} style={`left:${learnerX}%;top:${learnerY}%;--initiative:${state.initiative}`}>
         <span class="learner-core"></span>
         <span class="learner-ring"></span>
         <span class="learner-ring ring-two"></span>
@@ -132,26 +123,18 @@
         <span class="action-glyph arrow-glyph">↗</span><small>带</small>
       </button>
     </div>
-
-    <div class="bottom-note">
-      <span class="line"></span>
-      <span>move / notice / wait</span>
-    </div>
   </main>
 
   {#if state.readyToReflect}
     <button class="reflect-button" on:click={reflect}>看见发生了什么 <span>↗</span></button>
   {/if}
 
-  <div class="scroll-mark">SCROLL TO EXPLORE <span>↓</span></div>
-
   {#if showReflection}
     <div class="reflection-layer">
       <button class="close-button" on:click={() => showReflection = false} aria-label="关闭">×</button>
       <div class="reflection-content">
         <div class="reflection-orb"><span></span></div>
-        <p class="reflection-kicker">YOUR TRACE</p>
-        <h2>你让它<br /><em>{state.guides > state.offers ? '更快' : '自己走了一会儿'}。</em></h2>
+        <p class="reflection-kicker">你的轨迹</p>
         <div class="trace-list">
           <div><b>{state.guides}</b><span>次带它走</span></div>
           <div><b>{state.offers}</b><span>次放下可能</span></div>
@@ -166,7 +149,7 @@
   {#if showIndex}
     <aside class="index-panel">
       <button class="close-index" on:click={() => showIndex = false}>×</button>
-      <span class="panel-kicker">INDEX / 00</span>
+      <span class="panel-kicker">索引</span>
       <h2>从这里<br /><em>继续。</em></h2>
       <nav>
         <Link to="/portfolio_sum">作品 <span>↗</span></Link>
@@ -196,11 +179,11 @@
   .eyebrow, .panel-kicker, .reflection-kicker { display: block; color: #777d7a; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
   h1, h2 { margin: 8px 0 0; font-family: Georgia, 'Songti SC', serif; font-weight: 400; letter-spacing: -.055em; line-height: .94; font-size: clamp(45px, 6.6vw, 96px); }
   h1 em, h2 em { color: #dd5638; font-style: italic; }
-  .constellation { position: absolute; width: min(59vw, 790px); height: min(59vw, 790px); min-width: 470px; min-height: 470px; left: 50%; top: 50%; transform: translate(-43%, -47%); cursor: crosshair; }
+  .constellation { position: absolute; width: min(59vw, 790px); height: min(59vw, 790px); min-width: 470px; min-height: 470px; left: 50%; top: 50%; transform: translate(-50%, -50%); cursor: crosshair; }
   .halo { position: absolute; border: 1px solid rgba(101, 113, 110, .25); border-radius: 50%; transform: translate(-50%, -50%); left: 50%; top: 50%; }.halo-one { width: 78%; height: 78%; }.halo-two { width: 53%; height: 53%; border-color: rgba(222, 86, 56, .25); }
   .orbit { position: absolute; left: 50%; top: 50%; border: 1px solid rgba(32,35,38,.12); border-radius: 50%; transform: translate(-50%, -50%) rotate(-22deg); }.orbit-one { width: 94%; height: 27%; }.orbit-two { width: 37%; height: 96%; transform: translate(-50%, -50%) rotate(27deg); }
   .mote { position: absolute; width: var(--size); height: var(--size); display: block; border-radius: 50%; transform: translate(-50%, -50%); animation: breathe 4.8s ease-in-out var(--delay) infinite; }.mote::after { content: ''; position: absolute; inset: -10px; border: 1px solid currentColor; border-radius: 50%; opacity: .26; }.violet { background: #7b73ad; color: #7b73ad; }.lime { background: #b5bc67; color: #b5bc67; }.orange { background: #e17242; color: #e17242; }.blue { background: #78a4a0; color: #78a4a0; }.pink { background: #d18ca0; color: #d18ca0; }.yellow { background: #d0ad5e; color: #d0ad5e; }
-  .learner { position: absolute; width: 31px; height: 31px; border-radius: 50%; transform: translate(-50%, -50%); transition: left 1.6s cubic-bezier(.22,1,.36,1), top 1.6s cubic-bezier(.22,1,.36,1); z-index: 3; }.learner-core { position: absolute; inset: 8px; background: #202326; border-radius: 50%; box-shadow: 0 0 24px 4px rgba(32,35,38,.18); }.learner-ring { position: absolute; inset: -6px; border: 1px solid #202326; border-radius: 50%; animation: spin 10s linear infinite; }.ring-two { inset: -15px; border-color: rgba(221,86,56,.55); animation-direction: reverse; animation-duration: 15s; }
+  .learner { position: absolute; width: 31px; height: 31px; border-radius: 50%; transform: translate(-50%, -50%) scale(calc(.72 + var(--initiative) * .28)); opacity: calc(.35 + var(--initiative) * .65); transition: left 1.6s cubic-bezier(.22,1,.36,1), top 1.6s cubic-bezier(.22,1,.36,1), transform .8s, opacity .8s; z-index: 3; }.learner-core { position: absolute; inset: 8px; background: #202326; border-radius: 50%; box-shadow: 0 0 24px 4px rgba(32,35,38,.18); }.learner-ring { position: absolute; inset: -6px; border: 1px solid #202326; border-radius: 50%; animation: spin 10s linear infinite; transition: inset .7s, border-radius .7s; }.ring-two { inset: -15px; border-color: rgba(221,86,56,.55); animation-direction: reverse; animation-duration: 15s; }.learner.hesitant .learner-ring { inset: -2px; border-radius: 42%; }.learner.hesitant .ring-two { inset: -7px; }
   .trail-point { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #202326; transform: translate(-50%, -50%); transition: all 1s; }
   .scene-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin-top: 56px; color: #dd5638; font-size: 26px; pointer-events: none; }.pulse .learner-ring { animation: pulse .8s ease-out; }
   .action-dock { position: absolute; z-index: 4; right: 12vw; bottom: 17vh; display: flex; gap: 13px; }.action { border: 1px solid rgba(32,35,38,.24); width: 58px; height: 72px; display: grid; place-items: center; align-content: center; gap: 7px; background: rgba(240,238,232,.5); cursor: pointer; color: #202326; transition: transform .3s, background .3s, color .3s; }.action:hover, .action.selected { transform: translateY(-8px); background: #202326; color: #f0eee8; }.action small { font-size: 11px; }.action-glyph { width: 18px; height: 18px; display: block; position: relative; }.eye-glyph { border: 1px solid currentColor; border-radius: 80% 0; transform: rotate(45deg) scale(.75); }.eye-glyph::after { content: ''; position: absolute; width: 5px; height: 5px; border: 1px solid currentColor; border-radius: 50%; left: 5px; top: 5px; }.hand-glyph { border: 1px solid currentColor; border-radius: 50% 50% 40% 40%; transform: scale(.65); }.hand-glyph::after { content: '+'; position: absolute; left: 4px; top: -4px; font-size: 19px; }.arrow-glyph { font-size: 24px; line-height: 16px; }
