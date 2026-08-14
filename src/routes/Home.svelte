@@ -12,6 +12,9 @@
   let showReflection = false;
   let showIndex = false;
   let trail: Array<{ x: number; y: number }> = [];
+  let pointerX = 50;
+  let pointerY = 50;
+  let pointerActive = false;
 
   const motes = [
     { x: 20, y: 23, size: 12, tone: 'violet', delay: '0s' },
@@ -21,6 +24,27 @@
     { x: 58, y: 17, size: 6, tone: 'pink', delay: '1s' },
     { x: 44, y: 82, size: 10, tone: 'yellow', delay: '1.8s' }
   ];
+
+  function followPointer(event: PointerEvent) {
+    if (event.pointerType === 'touch') return;
+    const field = event.currentTarget as HTMLElement;
+    const rect = field.getBoundingClientRect();
+    pointerX = ((event.clientX - rect.left) / rect.width) * 100;
+    pointerY = ((event.clientY - rect.top) / rect.height) * 100;
+    pointerActive = true;
+
+    // The learner notices the visitor, but keeps a little distance instead of
+    // becoming a cursor ornament. Repeated guidance weakens this autonomy.
+    const pull = .18 + (1 - state.initiative) * .52;
+    learnerX += (pointerX - learnerX) * pull;
+    learnerY += (pointerY - learnerY) * pull;
+    learnerX = Math.max(10, Math.min(90, learnerX));
+    learnerY = Math.max(12, Math.min(88, learnerY));
+  }
+
+  function leavePointer() {
+    pointerActive = false;
+  }
 
   function act(action: Action) {
     state = reduceInteraction(state, action);
@@ -79,7 +103,7 @@
   <meta name="description" content="一个让行动先于解释发生的个人探索场。" />
 </svelte:head>
 
-<section class="exploration-page" class:reflection-open={showReflection}>
+<section class="exploration-page" class:reflection-open={showReflection} on:pointermove={followPointer} on:pointerleave={leavePointer}>
   <div class="grain"></div>
   <header class="topbar">
     <Link class="mark" to="/" aria-label="回到探索场">F.</Link>
@@ -92,6 +116,10 @@
   </header>
 
   <main class="scene" aria-label="探索场">
+    {#if pointerActive}
+      <div class="pointer-presence" style={`left:${pointerX}%;top:${pointerY}%`} aria-hidden="true"><span>你</span></div>
+    {/if}
+    <div class="possibility-key"><i></i><span>它可能发现的东西</span></div>
     <div class="constellation" class:pulse on:click={() => act('observe')} on:keydown={observeFromKeyboard} role="button" tabindex="0" aria-label="观察探索场">
       <div class="halo halo-one"></div>
       <div class="halo halo-two"></div>
@@ -175,6 +203,8 @@
   .tiny-button span { width: 24px; height: 1px; display: block; background: #202326; transition: transform .3s, opacity .3s; }
   .tiny-button.active span:first-child { transform: translateY(5px) rotate(45deg); }.tiny-button.active span:nth-child(2) { opacity: 0; }.tiny-button.active span:last-child { transform: translateY(-5px) rotate(-45deg); }
   .scene { position: relative; min-height: 100vh; max-width: 1440px; margin: 0 auto; }
+  .pointer-presence { position: absolute; width: 18px; height: 18px; border: 1px solid rgba(221,86,56,.65); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 6; transition: left .12s ease-out, top .12s ease-out; }.pointer-presence::after { content: ''; position: absolute; inset: 5px; background: #dd5638; border-radius: 50%; }.pointer-presence span { position: absolute; left: 14px; top: -9px; color: #dd5638; font-size: 10px; white-space: nowrap; }
+  .possibility-key { position: absolute; left: 42px; bottom: 42px; z-index: 4; display: flex; align-items: center; gap: 9px; color: #777d7a; font-size: 11px; letter-spacing: .04em; }.possibility-key i { width: 7px; height: 7px; border-radius: 50%; background: #7b73ad; box-shadow: 10px 0 #b5bc67, 20px 0 #e17242; margin-right: 20px; }
   .scene-title { position: absolute; z-index: 2; left: 10.5vw; top: 19vh; pointer-events: none; }
   .eyebrow, .panel-kicker, .reflection-kicker { display: block; color: #777d7a; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
   h1, h2 { margin: 8px 0 0; font-family: Georgia, 'Songti SC', serif; font-weight: 400; letter-spacing: -.055em; line-height: .94; font-size: clamp(45px, 6.6vw, 96px); }
