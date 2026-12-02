@@ -13,7 +13,7 @@
   ];
 
   const education = [
-    { time: '2025', title: '学前教育专业 本科', place: '北京师范大学', detail: 'GPA 3.5 / 4.0；普通话二级甲等；CET-4' },
+    { time: '2025', title: '学前教育专业 本科', place: '北京师范大学 · 公费师范生', detail: '普通话二级甲等；CET-4' },
   ];
 </script>
 

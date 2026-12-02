@@ -1,6 +1,6 @@
 <script>
   import { Link, useLocation } from 'svelte-routing';
-  import { profile } from '../content.js';
+  import { profile, site } from '../content.js';
 
   const location = useLocation();
 
@@ -16,6 +16,10 @@
   $: hidden = path === '/';
   const isActive = (item, p) => item.match.some((m) => p === m || p.startsWith(m + '/'));
 </script>
+
+<svelte:head>
+  <link rel="canonical" href={site.url + (path === '/' ? '/' : path)} />
+</svelte:head>
 
 {#if !hidden}
   <header class="site-header">

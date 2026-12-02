@@ -2,7 +2,18 @@
 
 一线幼儿教师傅她（Freya）的个人网站：作品、七种力、文章、关于和联系。
 
-技术：Svelte 4 + Vite 5 + svelte-routing，部署在 Vercel（`vercel.json` 把所有路径交给前端路由）。
+网址：https://siyanfu.com
+
+技术：Svelte 4 + Vite 5 + svelte-routing，部署在 Vercel（`vercel.json` 把所有路径交给前端路由，并把 www.siyanfu.com 永久跳转到 siyanfu.com）。
+
+## 绑定域名 siyanfu.com
+
+代码里已经写好了规范网址、分享卡片、`sitemap.xml` 和 `robots.txt`。域名本身要在两处设置：
+
+1. Vercel 项目 → Settings → Domains，添加 `siyanfu.com` 和 `www.siyanfu.com`。
+2. 到域名注册商的 DNS 设置里，按 Vercel 页面给出的值添加记录（通常是根域名 `@` 的 A 记录，和 `www` 的 CNAME 记录）。如果根域名原来指向自己的服务器，要改成 Vercel 给的值。`kinderatlas` 等子域名的记录不要动。
+
+生效后 Vercel 会自动签发 HTTPS 证书。以后换域名，改 `src/lib/content.js` 里的 `site.url`、`index.html` 里的 `og:url` 和 `og:image`、`public/robots.txt`，再重新生成 `public/sitemap.xml`。
 
 ## 本地运行
 

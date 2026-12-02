@@ -65,3 +65,12 @@ test('every competency link on the lamp page has a detail page', () => {
 test('old URLs still resolve', () => {
   assert.equal(findCompetency('professionalVitality').slug, 'educationalInfluence');
 });
+
+test('sitemap lists every page on the site domain', async () => {
+  const { site } = await import('../src/lib/content.js');
+  const xml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  for (const path of ['/', '/work', '/writing', '/about', '/contact', '/PreEduCoreCompetition']) {
+    assert.ok(xml.includes(`<loc>${site.url}${path}</loc>`), path);
+  }
+  for (const c of competencies) assert.ok(xml.includes(`/practice/${c.slug}<`), c.slug);
+});
