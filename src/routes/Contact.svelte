@@ -1,6 +1,7 @@
 <script>
   import { profile } from '../lib/content.js';
   import SiteFooter from '../lib/components/SiteFooter.svelte';
+  import FollowCard from '../lib/components/FollowCard.svelte';
 
   const topics = ['一起讨论带班问题', '工具使用反馈', '合作与邀请', '其他'];
   let name = '';
@@ -46,6 +47,7 @@
         </div>
       {/each}
     </dl>
+    <div class="contact-follow"><FollowCard /></div>
   </div>
 
   <form class="compose" on:submit|preventDefault={() => (window.location.href = mailto)}>
@@ -122,6 +124,9 @@
   dd span {
     font-size: 14px;
     color: var(--muted);
+  }
+  .contact-follow {
+    margin-top: 28px;
   }
   .compose {
     background: var(--paper);

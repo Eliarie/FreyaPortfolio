@@ -6,6 +6,7 @@
   import Loop from '../lib/components/Loop.svelte';
   import ProjectCard from '../lib/components/ProjectCard.svelte';
   import EssayList from '../lib/components/EssayList.svelte';
+  import FollowCard from '../lib/components/FollowCard.svelte';
   import SiteFooter from '../lib/components/SiteFooter.svelte';
 
   const featured = ['kinderatlas', 'curriculum', 'classbox'].map(findProject);
@@ -258,6 +259,7 @@
     <Link to="/writing" class="arrow-link">全部文章</Link>
   </div>
   <EssayList items={latest} />
+  <div class="home-follow"><FollowCard /></div>
 </section>
 
 <SiteFooter />
@@ -303,6 +305,7 @@
   .who-motto { font-family: var(--serif); font-size: clamp(19px, 2vw, 24px); line-height: 1.65; padding-left: 20px; border-left: 3px solid var(--accent); }
   .who-loop { grid-column: 1 / -1; margin-top: 28px; }
   .home-block { padding-block: clamp(40px, 6vw, 80px); }
+  .home-follow { margin-top: 32px; }
   .block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
   .featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .forces-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px clamp(32px, 6vw, 96px); align-items: center; }

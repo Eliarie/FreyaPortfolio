@@ -18,8 +18,14 @@ export const profile = {
     '我也写文章，和其他幼师一起讨论工作里遇到的问题。写的时候分清哪些是研究说的，哪些是我的推断，哪些还没验证。',
   ],
   email: '3035768047@qq.com',
+  // 公众号关注入口。有了二维码图片，放到 public/assets/ 并把 qr 改成 '/assets/文件名'
+  wechat: {
+    name: '傅斯研',
+    pitch: '新文章先发在公众号：带班里的具体问题、读到的研究，和 AI 在幼儿园里能做什么。',
+    qr: null,
+  },
   channels: [
-    { label: '公众号', value: '傅斯研', note: '深入一点的文章' },
+    { label: '公众号', value: '傅斯研', note: '欢迎关注，新文章先发在这里' },
     { label: '小红书', value: 'Siyan', note: '带班笔记和讨论' },
   ],
 };

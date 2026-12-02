@@ -1,6 +1,7 @@
 <script>
   import { essays, essayTags, writingStats, profile } from '../lib/content.js';
   import EssayList from '../lib/components/EssayList.svelte';
+  import FollowCard from '../lib/components/FollowCard.svelte';
   import SiteFooter from '../lib/components/SiteFooter.svelte';
 
   let active = '全部';
@@ -45,6 +46,7 @@
     {/each}
   </div>
   <EssayList items={shown} showTag={active === '全部'} />
+  <div class="follow-wrap"><FollowCard /></div>
 </section>
 
 <section class="band sage" aria-labelledby="pillars-title">
@@ -97,6 +99,9 @@
   }
   .list {
     padding-bottom: clamp(56px, 7vw, 96px);
+  }
+  .follow-wrap {
+    margin-top: 36px;
   }
   .filters {
     display: flex;

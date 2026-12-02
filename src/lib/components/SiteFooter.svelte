@@ -9,6 +9,7 @@
     <div class="ask">
       <h2>有一个带班问题，想一起聊聊？</h2>
       <p>写信给我，或者在公众号、小红书找到我。工具用起来哪里不顺，也欢迎直接告诉我。</p>
+      <p class="follow-line">欢迎关注公众号：<strong>{profile.wechat.name}</strong></p>
     </div>
     <dl class="ways">
       <div>
@@ -46,6 +47,14 @@
     margin-top: 14px;
     max-width: 30em;
     color: #b9bcb8;
+  }
+  .ask .follow-line {
+    margin-top: 18px;
+    color: var(--bg);
+    font-size: 17px;
+  }
+  .follow-line strong {
+    border-bottom: 2px solid var(--accent);
   }
   .ways {
     margin: 0;
