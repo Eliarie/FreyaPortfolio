@@ -23,6 +23,8 @@
       window.location.href = '/practice/digitalInnovation';
     } else if (text === '教育思想力') {
       window.location.href = '/practice/educationalThinking';
+    } else if (text === '教育影响力') {
+      window.location.href = '/practice/educationalInfluence';
     }
   }
 
@@ -59,10 +61,6 @@
 
   // 2. 生命周期钩子
   onMount(() => {
-    setTimeout(() => {
-      const nav = document.querySelector('.simple-nav');
-      if (nav) nav.classList.add('competition-nav');
-    }, 0);
     document.body.classList.add('competition-bg');
 
     // 新增：读取URL参数，自动开灯
@@ -123,13 +121,14 @@
     }, 300); // 初始延迟
   });
   onDestroy(() => {
-    setTimeout(() => {
-      const nav = document.querySelector('.simple-nav');
-      if (nav) nav.classList.remove('competition-nav');
-    }, 0);
     document.body.classList.remove('competition-bg');
   });
 </script>
+
+<svelte:head>
+  <title>七种力 · 傅她</title>
+  <meta name="description" content="一位幼儿教师的七种核心能力：从内在驱动，到多元专业实践，再到外在扩散。" />
+</svelte:head>
 
 <div class="competition-container">
   <!-- 开关面板 -->
@@ -644,23 +643,16 @@
   }
 
   /* 导航栏样式 */
-  :global(header),
-  :global(.simple-nav),
-  :global(.simple-nav.competition-nav),
-  :global(.simple-nav *),
-  :global(header *),
-  :global(.simple-nav.competition-nav *),
-  :global(body),
-  :global(main),
-  :global(#app) {
-    border: none !important;
+  /* 只在灯泡页生效，避免影响其他页面 */
+  :global(body.competition-bg main),
+  :global(body.competition-bg #app) {
     background: transparent !important;
-    box-shadow: none !important;
   }
 
   .competition-container {
     width:auto;
-    margin-top: -180px !important;
+    overflow-x: hidden;
+    margin-top: -150px !important;
     padding-top: 0 !important;
     border-top: none !important;
     background: black !important;
@@ -745,18 +737,6 @@
     padding: 2px 16px 2px 16px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     white-space: nowrap;
-  }
-
-  /* 导航栏在"competition-nav"模式下变为透明背景，所有文字变为白色，适配深色主题 */
-  :global(.simple-nav.competition-nav) {
-    background-color: transparent !important;
-    color: white !important;
-  }
-  :global(.simple-nav.competition-nav .nav-inner .logo),
-  :global(.simple-nav.competition-nav .nav-inner .nav-links),
-  :global(.simple-nav.competition-nav .nav-inner .nav-links a),
-  :global(.simple-nav.competition-nav .nav-inner .nav-links a:hover) {
-    color: white !important;
   }
 
   /* 灯泡下方引用区块的外层容器，设置上下外边距、最大宽度、居中对齐和flex布局 */

@@ -1,47 +1,47 @@
-# Svelte + Vite
+# 傅她 · 作品集
 
-This template should help get you started developing with Svelte in Vite.
+一线幼儿教师傅她（Freya）的个人网站：作品、七种力、文章、关于和联系。
 
-## Recommended IDE Setup
+技术：Svelte 4 + Vite 5 + svelte-routing，部署在 Vercel（`vercel.json` 把所有路径交给前端路由）。
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+## 本地运行
 
-## Need an official Svelte framework?
-
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
-
-## Technical considerations
-
-**Why use this over SvelteKit?**
-
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
-
-This template contains as little as possible to get started with Vite + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
-
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
-
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
-
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `checkJs` in the JS template?**
-
-It is likely that most cases of changing variable types in runtime are likely to be accidental, rather than deliberate. This provides advanced typechecking out of the box. Should you like to take advantage of the dynamically-typed nature of JavaScript, it is trivial to change the configuration.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/sveltejs/svelte-hmr/tree/master/packages/svelte-hmr#preservation-of-local-state).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```js
-// store.js
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```bash
+npm install
+npm run dev      # 开发，http://localhost:3000
+npm test         # 内容与交互逻辑测试
+npm run build    # 生成 dist/
 ```
+
+## 改内容只改一个文件
+
+所有文字都在 [`src/lib/content.js`](src/lib/content.js)：
+
+| 想改什么 | 改哪里 |
+|---|---|
+| 名字、简介、邮箱、公众号 | `profile` |
+| 首页和关于页的工作循环 | `loop` |
+| 作品页的工具与项目 | `projects` |
+| 作品页的研究与课程实践 | `studies` |
+| 文章列表（按日期从新到旧） | `essays`、`essayTags` |
+| 七种力的详情页 | `competencies` |
+
+`npm test` 会检查：项目、文章、图片和 PDF 的引用是否都存在，文章是否按日期排好，灯泡页上的七个入口是否都有详情页。
+
+图片、PDF、视频放在 `public/assets/`，在内容里用 `/assets/文件名` 引用。照片建议先压到 1600px 以内再放进来。
+
+## 页面与地址
+
+| 地址 | 页面 | 文件 |
+|---|---|---|
+| `/` | 首页：探索场（看 / 给 / 带）+ 简介、正在做、七种力、最近文章 | `src/routes/Home.svelte` |
+| `/work`（旧地址 `/portfolio_sum`） | 作品 | `src/routes/Work.svelte` |
+| `/PreEduCoreCompetition` | 七种力：灯泡模型 | `src/routes/PreEduCoreCompetition.svelte` |
+| `/practice/:slug` | 每一种力的详情 | `src/routes/Competency.svelte` |
+| `/writing`（旧地址 `/insight`） | 文章 | `src/routes/Writing.svelte` |
+| `/about` | 关于 | `src/routes/About.svelte` |
+| `/contact`（旧地址 `/contect`） | 联系 | `src/routes/Contact.svelte` |
+
+公共部分在 `src/lib/components/`：导航 `SiteHeader`、页脚 `SiteFooter`、项目卡片 `ProjectCard`、文章列表 `EssayList`、工作循环 `Loop`。全站颜色、字体和间距在 `src/app.css`。
+
+`reactFig/` 是一个独立的 React 小实验，不参与本站构建。
