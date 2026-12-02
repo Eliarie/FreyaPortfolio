@@ -515,7 +515,7 @@ export const competencies = [
     slug: 'educationalInfluence',
     name: '教育影响力',
     layer: '外在扩散',
-    definition: '一位教育者对孩子、同事乃至整个教育系统产生的积极影响。',
+    definition: '一位教育者对幼儿、同事乃至整个教育系统产生的积极影响。',
     quote: '和幼师一起讨论工作中遇到的问题，借助研究与 AI 寻找可行的解释和办法，也给生活留些余地。',
     sections: [
       {

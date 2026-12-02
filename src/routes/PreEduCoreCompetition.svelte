@@ -507,11 +507,11 @@
     <ul class="lamp-explanation-list">
       <li><a class="highlight" href="/practice/rootofEducation">"教育本源力"</a>：教育工作的根基与核心驱动力，代表教育者的价值信念、使命感与专业初心，是一切力量的出发点。</li>
       <li><a class="highlight" href="/practice/teachingCreativity">"教学创生力"</a>：在具体教学实践中生成创新的课程与活动，教育创新的现场表现。</li>
-      <li><a class="highlight" href="/practice/educationalTrust">"教育共信力"</a>：建立学生、家长与同事之间的信任关系，是实现有效教学与育人的基础。</li>
+      <li><a class="highlight" href="/practice/educationalTrust">"教育共信力"</a>：建立幼儿、家长与同事之间的信任关系，是实现有效教学与育人的基础。</li>
       <li><a class="highlight" href="/practice/collaborativeLeadership">"协同领导力"</a>：能够整合团队、跨界协作、共同引领教育变革的组织能力。</li>
       <li><a class="highlight" href="/practice/digitalInnovation">"数智创新力"</a>：运用数字与智能工具推动教学创新，是教育面向未来的能力。</li>
       <li><a class="highlight" href="/practice/educationalThinking">"教育思想力"</a>：教育者对教学与育人的深度思考与理念建构，是专业发展的精神核心。</li>
-      <li><a class="highlight" href="/practice/educationalInfluence">"教育影响力"</a>：象征一位教育者对学生、同事，甚至整个教育系统产生的积极正向影响。</li>
+      <li><a class="highlight" href="/practice/educationalInfluence">"教育影响力"</a>：象征一位教育者对幼儿、同事，甚至整个教育系统产生的积极正向影响。</li>
     </ul>
   </div>
   {/if}
