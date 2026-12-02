@@ -1,4 +1,5 @@
 <script>
+  import { copyText } from '../lib/clipboard.js';
   import { profile } from '../lib/content.js';
   import SiteFooter from '../lib/components/SiteFooter.svelte';
   import FollowCard from '../lib/components/FollowCard.svelte';
@@ -14,14 +15,10 @@
     `&body=${encodeURIComponent(message)}`;
 
   async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      copied = true;
-      setTimeout(() => (copied = false), 2000);
-    } catch {
-      copied = false;
-    }
+    copied = await copyText(profile.email);
+    if (copied) setTimeout(() => (copied = false), 2000);
   }
+
 </script>
 
 <svelte:head>

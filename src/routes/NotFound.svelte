@@ -3,7 +3,10 @@
   import SiteFooter from '../lib/components/SiteFooter.svelte';
 </script>
 
-<svelte:head><title>没有找到这一页 · 傅她</title></svelte:head>
+<svelte:head>
+  <title>没有找到这一页 · 傅她</title>
+  <meta name="robots" content="noindex" />
+</svelte:head>
 
 <section class="wrap band missing">
   <h1>这一页还没有长出来。</h1>

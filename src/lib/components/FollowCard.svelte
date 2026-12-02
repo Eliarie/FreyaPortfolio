@@ -1,4 +1,5 @@
 <script>
+  import { copyText } from '../clipboard.js';
   import { profile } from '../content.js';
   export let dark = false;
 
@@ -6,14 +7,10 @@
   let copied = false;
 
   async function copyName() {
-    try {
-      await navigator.clipboard.writeText(wechat.name);
-      copied = true;
-      setTimeout(() => (copied = false), 2000);
-    } catch {
-      copied = false;
-    }
+    copied = await copyText(wechat.name);
+    if (copied) setTimeout(() => (copied = false), 2000);
   }
+
 </script>
 
 <aside class="follow" class:dark aria-label="关注公众号">

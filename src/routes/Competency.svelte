@@ -13,7 +13,7 @@
   $: prev = index > 0 ? competencies[index - 1] : null;
   $: next = index >= 0 && index < competencies.length - 1 ? competencies[index + 1] : null;
   $: tone = comp ? { 内在驱动: 'root', 多元专业实践: 'practice', 外在扩散: 'reach' }[comp.layer] : 'practice';
-  $: if (comp && typeof window !== 'undefined') window.scrollTo(0, 0);
+  $: if (comp && typeof window !== 'undefined' && !window.location.hash) window.scrollTo(0, 0);
 
   const projectsOf = (s) => (s.projects || []).map(findProject).filter(Boolean);
   const essaysOf = (s) => (s.essays || []).map(findEssay).filter(Boolean);
@@ -21,7 +21,7 @@
 
 <svelte:head>
   <title>{comp ? `${comp.name} · 七种力 · 傅她` : '七种力 · 傅她'}</title>
-  {#if comp}<meta name="description" content={comp.definition} />{/if}
+  {#if comp}<meta name="description" content={comp.definition} />{:else}<meta name="robots" content="noindex" />{/if}
 </svelte:head>
 
 {#if comp}

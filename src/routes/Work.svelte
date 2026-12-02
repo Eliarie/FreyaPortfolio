@@ -1,8 +1,16 @@
 <script>
+  import { onMount, tick } from 'svelte';
   import { Link } from 'svelte-routing';
   import { projects, studies, findCompetency } from '../lib/content.js';
   import ProjectCard from '../lib/components/ProjectCard.svelte';
   import SiteFooter from '../lib/components/SiteFooter.svelte';
+
+  // 从其他页面点“项目详情”进来时，滚到对应项目
+  onMount(async () => {
+    await tick();
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  });
 
   const liveCount = projects.filter((p) => p.live).length;
   const figures = [

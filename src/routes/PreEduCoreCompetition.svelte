@@ -130,6 +130,7 @@
   <meta name="description" content="一位幼儿教师的七种核心能力：从内在驱动，到多元专业实践，再到外在扩散。" />
 </svelte:head>
 
+<h1 class="sr-only">七种力：一位幼儿教师的核心能力模型</h1>
 <div class="competition-container">
   <!-- 开关面板 -->
   <svg width="200" height="200" viewBox="0 0 250 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="switch-panel">
@@ -179,7 +180,12 @@
       stroke="#B0B0B0"
       stroke-width="1.5"
       filter={isOpen ? "url(#shadow-top-lift)" : "url(#shadow-bottom-lift)"}
+      role="button"
+      tabindex="0"
+      aria-label={isOpen ? '关灯' : '开灯'}
+      aria-pressed={isOpen}
       on:click={() => isOpen = !isOpen}
+      on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && (isOpen = !isOpen)}
     />
     <!-- Small Indicator Line -->
     <line x1="63" y1="55" x2="87" y2="55" stroke= gray stroke-width="3" stroke-linecap="round"/>
@@ -262,6 +268,10 @@
           <text 
             class="lamp-text {activeText === '教育影响力' ? 'active' : ''}" 
             on:click={() => handleTextClick('教育影响力')}
+            role="link"
+            tabindex="0"
+            aria-label="教育影响力"
+            on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && handleTextClick('教育影响力')}
             on:mouseenter={() => handleMouseEnter('教育影响力')}
             on:mouseleave={handleMouseLeave}
             on:mousemove={handleMouseMove}
@@ -278,6 +288,10 @@
           <text 
             class="lamp-text lightning-text {activeText === '数智创新力' ? 'active' : ''}" 
             on:click={() => handleTextClick('数智创新力')}
+            role="link"
+            tabindex="0"
+            aria-label="数智创新力"
+            on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && handleTextClick('数智创新力')}
             on:mouseenter={() => handleMouseEnter('数智创新力')}
             on:mouseleave={handleMouseLeave}
             on:mousemove={handleMouseMove}
@@ -293,6 +307,10 @@
           <text 
             class="lamp-text lightning-text {activeText === '教育思想力' ? 'active' : ''}" 
             on:click={() => handleTextClick('教育思想力')}
+            role="link"
+            tabindex="0"
+            aria-label="教育思想力"
+            on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && handleTextClick('教育思想力')}
             on:mouseenter={() => handleMouseEnter('教育思想力')}
             on:mouseleave={handleMouseLeave}
             on:mousemove={handleMouseMove}
@@ -309,6 +327,10 @@
             <text 
               class="lamp-text {activeText === '协同领导力' ? 'active' : ''} lightning-text" 
               on:click={() => handleTextClick('协同领导力')}
+            role="link"
+            tabindex="0"
+            aria-label="协同领导力"
+            on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && handleTextClick('协同领导力')}
               on:mouseenter={() => handleMouseEnter('协同领导力')}
               on:mouseleave={handleMouseLeave}
               on:mousemove={handleMouseMove}
@@ -321,6 +343,10 @@
             <text 
               class="lamp-text {activeText === '教育共信力' ? 'active' : ''} lightning-text" 
               on:click={() => handleTextClick('教育共信力')}
+            role="link"
+            tabindex="0"
+            aria-label="教育共信力"
+            on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && handleTextClick('教育共信力')}
               on:mouseenter={() => handleMouseEnter('教育共信力')}
               on:mouseleave={handleMouseLeave}
               on:mousemove={handleMouseMove}
@@ -333,6 +359,10 @@
             <text 
               class="lamp-text {activeText === '教学创生力' ? 'active' : ''} lightning-text" 
               on:click={() => handleTextClick('教学创生力')}
+            role="link"
+            tabindex="0"
+            aria-label="教学创生力"
+            on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && handleTextClick('教学创生力')}
               on:mouseenter={() => handleMouseEnter('教学创生力')}
               on:mouseleave={handleMouseLeave}
               on:mousemove={handleMouseMove}
@@ -345,11 +375,15 @@
           {/if}
           
 
-          <!-- 教育生源力 - 底部斜线 -->
+          <!-- 教育本源力 - 底部斜线 -->
           <text 
-            class="lamp-text {activeText === '教育生源力' ? 'active' : ''}" 
-            on:click={() => handleTextClick('教育生源力')}
-            on:mouseenter={() => handleMouseEnter('教育生源力')}
+            class="lamp-text {activeText === '教育本源力' ? 'active' : ''}" 
+            on:click={() => handleTextClick('教育本源力')}
+            role="link"
+            tabindex="0"
+            aria-label="教育本源力"
+            on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && handleTextClick('教育本源力')}
+            on:mouseenter={() => handleMouseEnter('教育本源力')}
             on:mouseleave={handleMouseLeave}
             on:mousemove={handleMouseMove}
             transform="translate(-3, 22)" 
@@ -471,13 +505,13 @@
   <!-- 说明列表 -->
   <div class="lamp-explanation-section">
     <ul class="lamp-explanation-list">
-      <li><span class="highlight">"教育本源力"</span>：教育工作的根基与核心驱动力，代表教育者的价值信念、使命感与专业初心，是一切力量的出发点。</li>
-      <li><span class="highlight">"教学创生力"</span>：在具体教学实践中生成创新的课程与活动，教育创新的现场表现。</li>
-      <li><span class="highlight">"教育共信力"</span>：建立学生、家长与同事之间的信任关系，是实现有效教学与育人的基础。</li>
-      <li><span class="highlight">"协同领导力"</span>：能够整合团队、跨界协作、共同引领教育变革的组织能力。</li>
-      <li><span class="highlight">"数智创新力"</span>：运用数字与智能工具推动教学创新，是教育面向未来的能力。</li>
-      <li><span class="highlight">"教育思想力"</span>：教育者对教学与育人的深度思考与理念建构，是专业发展的精神核心。</li>
-      <li><span class="highlight">"教育影响力"</span>：象征一位教育者对学生、同事，甚至整个教育系统产生的积极正向影响。</li>
+      <li><a class="highlight" href="/practice/rootofEducation">"教育本源力"</a>：教育工作的根基与核心驱动力，代表教育者的价值信念、使命感与专业初心，是一切力量的出发点。</li>
+      <li><a class="highlight" href="/practice/teachingCreativity">"教学创生力"</a>：在具体教学实践中生成创新的课程与活动，教育创新的现场表现。</li>
+      <li><a class="highlight" href="/practice/educationalTrust">"教育共信力"</a>：建立学生、家长与同事之间的信任关系，是实现有效教学与育人的基础。</li>
+      <li><a class="highlight" href="/practice/collaborativeLeadership">"协同领导力"</a>：能够整合团队、跨界协作、共同引领教育变革的组织能力。</li>
+      <li><a class="highlight" href="/practice/digitalInnovation">"数智创新力"</a>：运用数字与智能工具推动教学创新，是教育面向未来的能力。</li>
+      <li><a class="highlight" href="/practice/educationalThinking">"教育思想力"</a>：教育者对教学与育人的深度思考与理念建构，是专业发展的精神核心。</li>
+      <li><a class="highlight" href="/practice/educationalInfluence">"教育影响力"</a>：象征一位教育者对学生、同事，甚至整个教育系统产生的积极正向影响。</li>
     </ul>
   </div>
   {/if}
@@ -493,8 +527,7 @@
 {/if}
 
 <style>
-  /* 1. 导入外部字体 */
-  @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&display=swap');
+  /* 字体由 index.html 非阻塞加载；加载不到时用系统宋体 */
 
   /* 2. 动画定义 */
   @keyframes fadeIn {
@@ -577,6 +610,10 @@
   
 
   /* 修改文字颜色和发光效果 */
+  .lamp tspan {
+    font-family: var(--serif);
+  }
+
   .lamp-text tspan {
     fill: #FFFFFF;
     transition: fill 0.3s, font-weight 0.3s, text-shadow 0.3s;
@@ -621,7 +658,7 @@
 
   .switch-status-text {
     color: white;
-    font-family: 'Noto Serif SC', SimSun;
+    font-family: var(--serif);
     font-size: 18px;
     text-align: center;
     position: absolute;
@@ -731,7 +768,7 @@
     color: black;
     border-radius: 6px;
     border: 1.5px solid white;
-    font-family: 'Noto Serif SC', SimSun;
+    font-family: var(--serif);
     font-size: 18px;
     font-weight: bold;
     padding: 2px 16px 2px 16px;
@@ -754,7 +791,7 @@
     margin: 10px auto 20px auto;
     max-width: 1000px;
     color: #fffbe0;
-    font-family: 'Noto Serif SC', SimSun;
+    font-family: var(--serif);
     text-align: left;
     padding: 0 20px;
     font-size: 20px;
@@ -787,7 +824,7 @@
  
   /* 引用大号文字的具体样式，设置字体、字号、颜色、发光和阴影效果 */
   .lamp-quote-large-text {
-    font-family: 'Noto Serif SC', SimSun;
+    font-family: var(--serif);
     font-weight: 400;
     line-height: 1.6;
     margin-left: 35px;
@@ -810,7 +847,7 @@
     color: white;
     font-size: 1.1em;
     font-style: 'Noto Serif SC';
-    font-family: 'Noto Serif SC', SimSun;
+    font-family: var(--serif);
   }
 
   /* 说明列表ul的样式，设置字体大小、行高、颜色和外边距 */
@@ -831,6 +868,18 @@
     color: #fffbe0;
   }
   /* 说明列表中高亮关键词的样式，黄色加粗 */
+  a.highlight {
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 224, 102, 0.5);
+  }
+  a.highlight:hover,
+  a.highlight:focus-visible {
+    border-bottom-color: #ffe066;
+  }
+  .lamp-text:focus-visible {
+    outline: none;
+    filter: brightness(1.6) drop-shadow(0 0 12px rgba(255, 255, 255, 1));
+  }
   .highlight {
     color: #ffe066;
     font-weight: bold;
@@ -843,7 +892,7 @@
     width: 100%;
     max-width: 1500px;
     margin: 10px 20px 10px 60px;
-    font-family: 'Noto Serif SC', SimSun;
+    font-family: var(--serif);
     color: white;
     font-size: 1.8rem;
     position: relative;
@@ -859,9 +908,9 @@
   }
   /* 逻辑链条每一行的单独定位和样式，主要是左侧缩进和上下间距 */
   .lamp-flow-row1 { margin-top: 0; margin-left: 120px;}
-  .lamp-flow-row2 { margin-top: 20px; margin-left: 400px;  font-size: 1.8rem; font-weight: 500; color: #ffe066; font-weight: bold; font-family: 'Noto Serif SC', SimSun; }
-  .lamp-flow-row3 { margin-top: 5px; margin-left: 550px;  font-size: 1.8rem; font-weight: 500; color: #ffe066; font-weight: bold; font-family: 'Noto Serif SC', SimSun;}
-  .lamp-flow-row4 { margin-top: 5px;margin-left: 750px;  font-size: 1.8rem; font-weight: 500; color: #ffe066; font-weight: bold; font-family: 'Noto Serif SC', SimSun;}
+  .lamp-flow-row2 { margin-top: 20px; margin-left: 400px;  font-size: 1.8rem; font-weight: 500; color: #ffe066; font-weight: bold; font-family: var(--serif); }
+  .lamp-flow-row3 { margin-top: 5px; margin-left: 550px;  font-size: 1.8rem; font-weight: 500; color: #ffe066; font-weight: bold; font-family: var(--serif);}
+  .lamp-flow-row4 { margin-top: 5px;margin-left: 750px;  font-size: 1.8rem; font-weight: 500; color: #ffe066; font-weight: bold; font-family: var(--serif);}
   .lamp-flow-row5 { margin-top:10px; margin-left: 855px;  font-size: 1.8rem; margin-bottom: 10px; color: white;}
   .lamp-flow-row6 {  margin-top: 30px; margin-left: 130px; font-size: 1.8rem; margin-bottom:50px; color: white; }
   /* 逻辑链条中箭头、横线、内联文本等的样式，分别控制颜色、大小、间距等 */
@@ -921,7 +970,7 @@
     margin: 100px auto 60px auto;
     padding-top: 60px;
     max-width: 900px;
-    font-family: 'Noto Serif SC', SimSun;
+    font-family: var(--serif);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -945,5 +994,104 @@
     margin-top: 300px;
   }
 
+
+  /* ===== 手机与平板（≤900px）：单列排版，电脑端不受影响 ===== */
+  @media (max-width: 900px) {
+    .competition-container {
+      margin-top: 0 !important;
+      padding: 128px 16px 56px !important;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .switch-panel {
+      order: 2;
+      flex: none;
+      position: relative;
+      top: auto;
+      right: auto;
+      width: 160px;
+      height: 160px;
+      /* 开关只占这个 svg 左上 40%，把它挪到正中，并收掉下方空白 */
+      transform: translateX(20%);
+      margin: -8px 0 -76px;
+    }
+    .switch-status-text {
+      order: 3;
+      position: static;
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .moved-quote-block {
+      order: 1;
+      margin: 8px 0 40px;
+    }
+    .lamp-quote-block {
+      max-width: 100%;
+    }
+    .lamp-quote-large::before {
+      left: 0;
+      width: 4px;
+      height: 100%;
+    }
+    .lamp-quote-large-text {
+      margin-left: 22px;
+      font-size: clamp(22px, 6.2vw, 32px);
+    }
+    .lamp {
+      order: 1;
+      flex: none;
+      width: min(170%, 960px);
+      max-width: none;
+      height: auto;
+      margin-top: -48px;
+      transform: none;
+    }
+    .lamp-flow-logic {
+      order: 4;
+      width: 100%;
+      max-width: 40em;
+      margin: 24px 0 0;
+      min-height: 0;
+      font-size: 20px;
+    }
+    .lamp-flow-row {
+      width: auto;
+    }
+    .lamp-flow-row1,
+    .lamp-flow-row6 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .lamp-flow-row6 {
+      margin: 12px 0 24px;
+    }
+    .lamp-flow-row-inline {
+      margin: 10px 0;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 4px 10px;
+      font-size: 20px;
+    }
+    .lamp-flow-arrow-inline {
+      margin: 0;
+      font-size: 20px;
+    }
+    .lamp-flow-chain-text {
+      margin-left: 0;
+    }
+    .lamp-explanation-section {
+      order: 5;
+      width: 100%;
+      max-width: 40em;
+      margin: 0 0 24px;
+    }
+    .lamp-explanation-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 17px;
+    }
+  }
 </style>
 

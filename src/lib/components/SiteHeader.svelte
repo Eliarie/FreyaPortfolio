@@ -42,7 +42,8 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    background: rgba(240, 238, 232, 0.94);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
@@ -106,7 +107,7 @@
     position: fixed;
     left: 0;
     right: 0;
-    background: transparent;
+    background: rgba(0, 0, 0, 0.82);
     border-bottom-color: rgba(255, 255, 255, 0.14);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

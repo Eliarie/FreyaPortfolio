@@ -10,7 +10,7 @@
   $: comp = project.competency ? findCompetency(project.competency) : null;
 </script>
 
-<article class="project" class:compact class:row id={project.slug}>
+<article class="project" class:compact class:row id={row ? project.slug : undefined}>
   <div class="head">
     <div class="top">
       <span class="status" class:live={project.live}>{project.status}</span>
