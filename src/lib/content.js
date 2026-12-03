@@ -3,6 +3,8 @@
 
 export const site = {
   url: 'https://siyanfu.com',
+  // 备案号：网站放在国内服务器上，每页底部都要显示并链接到工信部网站
+  icp: '桂ICP备2026012162号',
 };
 
 export const profile = {

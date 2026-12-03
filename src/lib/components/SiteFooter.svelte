@@ -1,6 +1,6 @@
 <script>
   import { Link } from 'svelte-routing';
-  import { profile } from '../content.js';
+  import { profile, site } from '../content.js';
   import { copyText } from '../clipboard.js';
 
   /** 联系页上已经有全部联系方式，只留最后一行 */
@@ -46,6 +46,7 @@
   <div class="wrap base">
     <span>© {year} {profile.name} · {profile.enName}</span>
     <span class="motto">{profile.motto}</span>
+    <a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{site.icp}</a>
     {#if !simple}<Link to="/contact">去联系页 →</Link>{/if}
   </div>
 </footer>
@@ -129,6 +130,10 @@
     padding-block: 18px 26px;
     background: linear-gradient(rgba(23, 22, 28, 0.2), rgba(23, 22, 28, 0.2)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat;
     font-size: 14px;
+    color: #2b3a46;
+  }
+  .base .icp {
+    font-weight: 400;
     color: #2b3a46;
   }
   .base :global(a) {

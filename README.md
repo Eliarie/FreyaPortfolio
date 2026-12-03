@@ -4,23 +4,41 @@
 
 网址：https://siyanfu.com
 
-技术：Svelte 4 + Vite 5 + svelte-routing，部署在 Vercel（`vercel.json` 把所有路径交给前端路由，并把 www.siyanfu.com 永久跳转到 siyanfu.com）。
+技术：Svelte 4 + Vite 5 + svelte-routing。构建出来是纯静态文件，放在自己的服务器上（和 KinderAtlas 同一台），由 nginx 提供。
 
-## 绑定域名 siyanfu.com
+## 部署到自己的服务器
 
-代码里已经写好了规范网址、分享卡片、`sitemap.xml` 和 `robots.txt`。域名本身要在两处设置：
+用到的文件：
 
-1. Vercel 项目 → Settings → Domains，添加 `siyanfu.com` 和 `www.siyanfu.com`。
-2. 到域名注册商的 DNS 设置里，按 Vercel 页面给出的值添加记录（通常是根域名 `@` 的 A 记录，和 `www` 的 CNAME 记录）。如果根域名原来指向自己的服务器，要改成 Vercel 给的值。`kinderatlas` 等子域名的记录不要动。
+- [`deploy/nginx-siyanfu.com.conf`](deploy/nginx-siyanfu.com.conf)：nginx 配置。所有页面路径都交给前端路由，带哈希的 js/css 长期缓存。
+- [`scripts/deploy-on-server.sh`](scripts/deploy-on-server.sh)：在服务器上运行，拉取 `main` 最新代码、检查、构建，再换到 `/var/www/siyanfu.com`。上一版保留在 `/var/www/siyanfu.com.old`，出问题可以换回来。
 
-生效后 Vercel 会自动签发 HTTPS 证书。以后换域名，改 `src/lib/content.js` 里的 `site.url`、`index.html` 里的 `og:url` 和 `og:image`、`public/robots.txt`，再重新生成 `public/sitemap.xml`。
+第一次（在服务器上，需要 Node.js 18 以上和 git）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Eliarie/FreyaPortfolio/main/scripts/deploy-on-server.sh | bash
+sudo cp ~/FreyaPortfolio/deploy/nginx-siyanfu.com.conf /etc/nginx/sites-available/siyanfu.com
+sudo ln -s /etc/nginx/sites-available/siyanfu.com /etc/nginx/sites-enabled/siyanfu.com
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d siyanfu.com
+```
+
+以后每次把改动合进 `main`，在服务器上运行一次：
+
+```bash
+bash ~/FreyaPortfolio/scripts/deploy-on-server.sh
+```
+
+想让 `www.siyanfu.com` 也能打开：先在 DNS 里给 `www` 加一条指向服务器的 A 记录，再把 nginx 配置里的 `server_name` 改成 `siyanfu.com www.siyanfu.com`，然后运行 `sudo certbot --nginx -d siyanfu.com -d www.siyanfu.com`。
+
+页面底部的备案号写在 `src/lib/content.js` 的 `site.icp`。以后换域名，改 `site.url`、`index.html` 里的 `og:url` 和 `og:image`、`public/robots.txt`，再重新生成 `public/sitemap.xml`。
 
 ## 本地运行
 
 ```bash
 npm install
 npm run dev      # 开发，http://localhost:3000
-npm test         # 内容与交互逻辑测试
+npm test         # 内容检查
 npm run build    # 生成 dist/
 ```
 
@@ -56,3 +74,7 @@ npm run build    # 生成 dist/
 公共部分在 `src/lib/components/`：导航 `SiteHeader`、页脚 `SiteFooter`、项目卡片 `ProjectCard`、文章列表 `EssayList`、工作循环 `Loop`。全站颜色、字体和间距在 `src/app.css`。
 
 `reactFig/` 是一个独立的 React 小实验，不参与本站构建。
+
+## 标题字体
+
+标题用“得意黑 Smiley Sans”，只保留网站用到的字（`public/fonts/smiley-sans.woff2`，约 120KB）。标题里出现了新字，按 [`scripts/subset-font.py`](scripts/subset-font.py) 开头的说明重新生成；不重新生成也能用，缺的字会用系统黑体显示。
