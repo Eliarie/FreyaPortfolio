@@ -91,7 +91,7 @@
             <div class="related">
               <p class="label">相关项目</p>
               <div class="project-grid" class:single={projectsOf(s).length === 1}>
-                {#each projectsOf(s) as project}<ProjectCard {project} compact />{/each}
+                {#each projectsOf(s) as project, i}<ProjectCard {project} tone={['orange', 'sky', 'sun', 'violet'][i % 4]} compact />{/each}
               </div>
             </div>
           {/if}
@@ -129,16 +129,15 @@
 <style>
   .hero {
     --tone: var(--ink);
-    background: var(--sage);
+    background: var(--sky);
     padding-top: clamp(36px, 5vw, 72px);
   }
   .hero.root {
-    --tone: var(--accent-ink);
-    background: #f3d9cc;
+    background: var(--accent);
   }
   .hero.reach {
     --tone: var(--violet);
-    background: #dfdcee;
+    background: var(--violet-soft);
   }
   .hero-grid {
     display: grid;
@@ -169,36 +168,36 @@
     margin-top: 16px;
     max-width: 30em;
     font-size: 17px;
-    color: #33383b;
   }
   blockquote {
     margin: 0;
     padding-left: 22px;
     border-left: 3px solid var(--tone);
-    font: 500 clamp(19px, 2vw, 24px) / 1.65 var(--serif);
+    font: 400 clamp(21px, 2.2vw, 28px) / 1.55 var(--display);
   }
   .forces {
     display: flex;
-    gap: 6px 26px;
+    gap: 6px 4px;
     flex-wrap: wrap;
     margin-top: clamp(36px, 5vw, 64px);
     padding-block: 14px;
-    border-top: 1px solid rgba(32, 35, 38, 0.25);
+    border-top: 1px solid rgba(23, 22, 28, 0.2);
   }
   .forces :global(a) {
     text-decoration: none;
-    color: #3d4246;
+    color: var(--ink);
     font-size: 15px;
     white-space: nowrap;
-    padding: 4px 0;
+    padding: 4px 14px;
+    border-radius: 999px;
   }
   .forces :global(a.on) {
-    color: var(--ink);
+    background: #fff;
     font-weight: 700;
-    box-shadow: inset 0 -2px 0 var(--accent);
+    box-shadow: var(--paper-shadow);
   }
   .forces :global(a:hover) {
-    color: var(--ink);
+    background: rgba(255, 255, 255, 0.55);
   }
   .body {
     display: grid;
@@ -274,9 +273,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 16px;
+    font-family: var(--display);
+    font-size: 20px;
   }
   .steps li:not(:last-child)::after {
     content: '→';
@@ -288,10 +286,10 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    border: 1.5px solid var(--ink);
+    background: var(--sun);
     display: inline-grid;
     place-items: center;
-    font: 700 13px/1 Georgia, serif;
+    font: 700 13px/1 var(--sans);
   }
   .loop-wrap {
     padding: 8px 0 18px;
@@ -311,7 +309,7 @@
     display: block;
     aspect-ratio: 4 / 3;
     background: var(--paper);
-    border: 1px solid var(--line);
+    border-radius: 12px;
     overflow: hidden;
   }
   figure.wide > a {
@@ -342,7 +340,7 @@
     color: var(--ink);
     font-weight: 600;
     text-decoration: none;
-    border-bottom: 1px solid var(--accent);
+    background: linear-gradient(var(--accent), var(--accent)) left bottom / 100% 2px no-repeat;
   }
   .related {
     display: grid;
@@ -367,7 +365,7 @@
     display: grid;
     gap: 2px;
     text-decoration: none;
-    font: 700 clamp(20px, 2.4vw, 28px) / 1.2 var(--serif);
+    font: 400 clamp(24px, 2.8vw, 34px) / 1.2 var(--display);
     color: var(--ink);
   }
   .pager :global(a span) {

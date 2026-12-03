@@ -10,46 +10,62 @@
     copied = await copyText(wechat.name);
     if (copied) setTimeout(() => (copied = false), 2000);
   }
-
 </script>
 
 <aside class="follow" class:dark aria-label="关注公众号">
   <div class="text">
-    <h3>欢迎关注公众号：{wechat.name}</h3>
-    <p>{wechat.pitch}</p>
-    <p class="how">打开微信，搜索“{wechat.name}”就能找到。</p>
+    <p class="kicker">欢迎关注公众号</p>
+    <h3>{wechat.name}</h3>
+    <p class="pitch">{wechat.pitch}</p>
   </div>
   <div class="act">
     {#if wechat.qr}
       <img class="qr" src={wechat.qr} alt={`公众号“${wechat.name}”二维码`} width="132" height="132" />
-      <span class="qr-note">微信扫一扫关注</span>
+      <span class="note">微信扫一扫关注</span>
     {/if}
     <button type="button" class="btn" on:click={copyName}>{copied ? '已复制，去微信搜索' : '复制公众号名'}</button>
+    <span class="note">打开微信，搜索“{wechat.name}”就能找到</span>
   </div>
 </aside>
 
 <style>
   .follow {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 20px 40px;
+    gap: 18px 40px;
     align-items: center;
-    padding: clamp(20px, 3vw, 32px);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
+    padding: clamp(24px, 3vw, 34px) clamp(22px, 3vw, 36px);
+    background: var(--sun);
+    border-radius: 4px 4px 4px 28px;
+    transform: rotate(-0.8deg);
+    box-shadow: var(--paper-shadow);
+  }
+  /* 一条胶带 */
+  .follow::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 110px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 0 0 1px rgba(23, 22, 28, 0.06);
+    transform: translateX(-50%) rotate(3deg);
+  }
+  .kicker {
+    font-size: 15px;
+    font-weight: 600;
   }
   h3 {
-    font-size: clamp(20px, 2vw, 24px);
+    margin-top: 2px;
+    font-size: clamp(38px, 4vw, 52px);
+    line-height: 1.05;
   }
-  p {
-    margin-top: 8px;
-    color: #3b4043;
-    max-width: 44em;
-  }
-  .how {
-    font-size: 14px;
-    color: var(--muted);
+  .pitch {
+    margin-top: 10px;
+    color: #3d3618;
+    max-width: 34em;
   }
   .act {
     display: grid;
@@ -61,33 +77,11 @@
     height: 132px;
     background: #fff;
     padding: 6px;
-    border: 1px solid var(--line);
+    border-radius: 8px;
   }
-  .qr-note {
+  .note {
     font-size: 13px;
-    color: var(--muted);
-  }
-  .dark {
-    background: rgba(240, 238, 232, 0.06);
-    border-color: rgba(240, 238, 232, 0.2);
-    border-left-color: var(--accent);
-  }
-  .dark p {
-    color: #d3d5d0;
-  }
-  .dark .how,
-  .dark .qr-note {
-    color: #b9bcb8;
-  }
-  .dark .btn {
-    background: var(--bg);
-    color: var(--ink);
-    border-color: var(--bg);
-  }
-  .dark .btn:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+    color: #3d3618;
   }
   @media (max-width: 640px) {
     .follow {

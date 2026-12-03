@@ -30,7 +30,7 @@
     </p>
   </div>
   <figure class="highlight">
-    <p class="big">{highlight.likes.toLocaleString('zh-CN')}</p>
+    <p class="big"><span>{highlight.likes}</span><small>个赞</small></p>
     <figcaption>
       《{highlight.title}》在{highlight.platform}收到的赞，是目前读者最多的一篇（{writingStats.asOf}）。
     </figcaption>
@@ -53,8 +53,8 @@
   <div class="wrap">
     <h2 id="pillars-title">我主要写三件事</h2>
     <div class="pillars">
-      {#each writingStats.pillars as p}
-        <div>
+      {#each writingStats.pillars as p, i}
+        <div class={['orange', 'white', 'violet'][i]} style={`--r:${[-1.5, 1, -1][i]}deg`}>
           <h3>{p.name}</h3>
           <p>{p.text}</p>
         </div>
@@ -70,8 +70,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 32px 64px;
-    align-items: end;
-    padding-block: clamp(48px, 7vw, 96px) clamp(28px, 4vw, 48px);
+    align-items: center;
+    padding-block: clamp(40px, 6vw, 88px) clamp(28px, 4vw, 48px);
   }
   .head .lead {
     margin-top: 18px;
@@ -83,17 +83,30 @@
   }
   .highlight {
     margin: 0;
-    border-top: 2px solid var(--ink);
-    padding-top: 14px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
   }
   .big {
-    font: 700 clamp(64px, 8vw, 104px) / 1 var(--serif);
-    color: var(--accent);
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
+    width: clamp(150px, 14vw, 190px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    align-content: center;
+    transform: rotate(-8deg);
+    box-shadow: var(--paper-shadow);
+  }
+  .big span {
+    font: 400 clamp(52px, 5vw, 68px) / 1 var(--display);
+  }
+  .big small {
+    font-size: 14px;
+    font-weight: 600;
   }
   figcaption {
-    margin-top: 10px;
     color: var(--muted);
     font-size: 15px;
   }
@@ -101,7 +114,7 @@
     padding-bottom: clamp(56px, 7vw, 96px);
   }
   .follow-wrap {
-    margin-top: 36px;
+    margin-top: 48px;
   }
   .filters {
     display: flex;
@@ -111,15 +124,16 @@
   }
   .filters button {
     min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid var(--line-strong);
-    background: transparent;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--grey-paper);
     cursor: pointer;
     font-size: 14px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s, transform 0.2s;
   }
   .filters button span {
     font-size: 13px;
@@ -127,32 +141,40 @@
     font-variant-numeric: tabular-nums;
   }
   .filters button:hover {
-    border-color: var(--ink);
+    transform: translateY(-2px);
   }
   .filters button.on {
     background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
+    color: #fff;
+    font-weight: 600;
   }
   .filters button.on span {
-    color: var(--sage);
+    color: var(--sun);
   }
   .pillars {
-    margin-top: 32px;
+    margin-top: 36px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px 40px;
+    gap: 24px;
   }
   .pillars div {
-    border-top: 1px solid rgba(32, 35, 38, 0.3);
-    padding-top: 16px;
+    --c: #fff;
+    --t: var(--ink);
+    background: var(--c);
+    color: var(--t);
+    border-radius: 16px;
+    padding: 22px 22px 26px;
+    transform: rotate(var(--r));
+    box-shadow: var(--paper-shadow);
   }
+  .pillars .orange { --c: var(--accent); }
+  .pillars .violet { --c: var(--violet); --t: #fff; }
   .pillars h3 {
-    font-size: 20px;
+    font-size: 26px;
   }
   .pillars p {
-    margin-top: 10px;
-    color: #3d4246;
+    margin-top: 12px;
+    opacity: 0.9;
   }
   @media (max-width: 760px) {
     .head,

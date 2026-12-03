@@ -5,6 +5,14 @@
   export let showTag = true;
 
   const fmt = (d) => d.slice(5).replace('-', '.');
+  const tagTone = {
+    '带班现场': 'orange',
+    '动作与游戏': 'sun',
+    'AI 与老师': 'violet',
+    '研究方法': 'sky',
+    '读研究': 'sky',
+    '家园沟通': 'sun',
+  };
 </script>
 
 <ol class="essays">
@@ -15,7 +23,7 @@
         <h3>{e.title}</h3>
         {#if showDigest}<p>{e.digest}</p>{/if}
       </div>
-      {#if showTag}<span class="tag">{e.tag}</span>{/if}
+      {#if showTag}<span class={`tag ${tagTone[e.tag] || ''}`}>{e.tag}</span>{/if}
     </li>
   {/each}
 </ol>
@@ -28,9 +36,9 @@
   }
   li {
     display: grid;
-    grid-template-columns: 4.2em minmax(0, 1fr) auto;
-    gap: 6px 24px;
-    padding: 18px 0;
+    grid-template-columns: 3.6em minmax(0, 1fr) auto;
+    gap: 6px 28px;
+    padding: 22px 0;
     border-top: 1px solid var(--line);
     align-items: baseline;
   }
@@ -38,14 +46,15 @@
     border-bottom: 1px solid var(--line);
   }
   time {
-    font-variant-numeric: tabular-nums;
+    font: 400 22px/1 var(--display);
     color: var(--muted);
-    font-size: 14px;
     white-space: nowrap;
   }
   h3 {
+    font-family: var(--sans);
+    font-weight: 700;
     font-size: 19px;
-    line-height: 1.45;
+    line-height: 1.5;
   }
   p {
     margin-top: 6px;
@@ -55,12 +64,12 @@
   }
   .tag {
     font-size: 13px;
-    color: var(--accent-ink);
-    white-space: nowrap;
+    box-shadow: none;
   }
   @media (max-width: 600px) {
     li {
       grid-template-columns: minmax(0, 1fr) auto;
+      padding: 18px 0;
     }
     time {
       grid-row: 1;

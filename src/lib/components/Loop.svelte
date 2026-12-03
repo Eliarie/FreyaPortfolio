@@ -1,142 +1,157 @@
 <script>
   import { loop } from '../content.js';
   export let dark = false;
+
+  const tones = ['orange', 'sky', 'sun', 'violet'];
+  const tilts = [-2, 1.5, -1, 2];
 </script>
 
-<ol class="loop" class:dark aria-label="我的工作循环">
-  {#each loop as step, i}
-    <li>
-      <span class="dot" aria-hidden="true">{i + 1}</span>
-      <strong>{step.label}</strong>
-      <span class="text">{step.text}</span>
-    </li>
-  {/each}
-  <li class="back" aria-hidden="true"><span>再带回新的问题</span></li>
-</ol>
+<div class="loop-wrap" class:dark>
+  <ol class="loop" aria-label="我的工作循环">
+    {#each loop as step, i}
+      <li class={`card ${tones[i % tones.length]}`} style={`--r:${tilts[i % tilts.length]}deg`}>
+        <span class="num" aria-hidden="true">{i + 1}</span>
+        <strong>{step.label}</strong>
+        <span class="text">{step.text}</span>
+      </li>
+    {/each}
+  </ol>
+  <div class="back" aria-hidden="true">
+    <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+      <path d="M96 2 C96 16, 90 17, 50 17 S4 16, 4 4" />
+    </svg>
+    <span>↺ 再带回新的问题</span>
+  </div>
+</div>
 
 <style>
   .loop {
-    --c: var(--ink);
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    position: relative;
+    gap: clamp(14px, 2vw, 28px);
   }
-  .loop::before {
-    content: '';
-    position: absolute;
-    left: 18px;
-    right: 0;
-    top: 18px;
-    height: 2px;
-    background: var(--c);
-  }
-  li {
+  .card {
+    --c: var(--grey-paper);
+    --t: var(--ink);
     position: relative;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding-right: 18px;
+    padding: 20px 20px 24px;
+    border-radius: 14px;
+    background: var(--c);
+    color: var(--t);
+    transform: rotate(var(--r));
+    box-shadow: var(--paper-shadow);
+    transition: transform 0.25s;
   }
-  .dot {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--bg);
-    border: 2px solid var(--c);
-    font: 700 15px/1 Georgia, serif;
-    margin-bottom: 10px;
-    position: relative;
+  .card:hover {
+    transform: rotate(0deg) translateY(-4px);
   }
-  li:first-child .dot {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+  .card:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: calc(-1 * clamp(14px, 2vw, 28px) / 2 - 9px);
+    top: 26px;
+    width: 18px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--ink);
+    z-index: 1;
+  }
+  .orange { --c: var(--accent); }
+  .sky { --c: var(--sky); }
+  .sun { --c: var(--sun); }
+  .violet { --c: var(--violet); --t: #fff; }
+  .num {
+    font: 400 52px/1 var(--display);
   }
   strong {
-    font-family: var(--serif);
-    font-size: 19px;
+    font: 400 24px/1.2 var(--display);
+    margin-top: 6px;
   }
   .text {
-    font-size: 14px;
-    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+    opacity: 0.88;
   }
   .back {
-    grid-column: 1 / -1;
-    margin-top: 22px;
-    padding: 0;
-    border-bottom: 2px dashed var(--accent);
-    border-left: 2px dashed var(--accent);
-    border-right: 2px dashed var(--accent);
-    height: 26px;
-    margin-inline: 18px;
+    position: relative;
+    height: 44px;
+    margin: 4px 6% 0;
+  }
+  .back svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .back path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    vector-effect: non-scaling-stroke;
   }
   .back span {
     position: absolute;
     left: 50%;
-    bottom: -12px;
+    bottom: -4px;
     transform: translateX(-50%);
     background: var(--bg);
-    padding: 0 10px;
-    font-size: 13px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 600;
     color: var(--accent-ink);
     white-space: nowrap;
   }
-  .dark {
-    --c: var(--bg);
-  }
-  .dark .dot,
   .dark .back span {
     background: var(--night);
+    color: #ffb08f;
   }
-  .dark .text {
-    color: #b9bcb8;
+  @media (max-width: 860px) {
+    .loop {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card:nth-child(2)::after {
+      content: none;
+    }
   }
-  .dark .back span {
-    color: #ff9a7a;
-  }
-  @media (max-width: 700px) {
+  @media (max-width: 520px) {
     .loop {
       grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
+      gap: 14px;
     }
-    .loop::before {
-      left: 18px;
-      right: auto;
-      top: 18px;
-      bottom: 40px;
-      width: 2px;
-      height: auto;
+    .card::after {
+      content: none !important;
     }
-    li {
+    .card {
       display: grid;
-      grid-template-columns: 38px minmax(0, 1fr);
-      column-gap: 14px;
-      row-gap: 2px;
-      padding-right: 0;
+      grid-template-columns: 44px minmax(0, 1fr);
+      column-gap: 12px;
+      padding: 16px 18px;
     }
-    .dot {
+    .num {
       grid-row: span 2;
-      margin-bottom: 0;
+      font-size: 44px;
+    }
+    strong {
+      margin-top: 0;
     }
     .back {
-      margin-top: 4px;
       height: auto;
-      border: 0;
-      padding-left: 52px;
+      margin: 12px 0 0;
+    }
+    .back svg {
+      display: none;
     }
     .back span {
       position: static;
       transform: none;
       padding: 0;
       background: none;
-    }
-    .back span::before {
-      content: '↺ ';
     }
   }
 </style>

@@ -24,6 +24,7 @@
 
 <section class="wrap intro">
   <figure class="portrait">
+    <figcaption>{profile.name} · {profile.enName}</figcaption>
     <img src="/assets/portrait.jpg" alt={`${profile.name}的照片`} width="720" height="1080" />
   </figure>
   <div class="text">
@@ -36,18 +37,16 @@
   </div>
 </section>
 
-<section class="band night" aria-labelledby="how-title">
-  <div class="wrap how">
-    <h2 id="how-title">我怎么工作</h2>
-    <Loop dark />
-  </div>
+<section class="wrap band how" aria-labelledby="how-title">
+  <h2 id="how-title">我怎么工作</h2>
+  <Loop />
 </section>
 
-<section class="wrap band" aria-labelledby="now-title">
+<section class="wrap band now-band" aria-labelledby="now-title">
   <h2 id="now-title">现在在做</h2>
   <div class="now">
-    {#each now as project}
-      <ProjectCard {project} compact />
+    {#each now as project, i}
+      <ProjectCard {project} tone={['orange', 'sky', 'violet'][i]} compact />
     {/each}
   </div>
 </section>
@@ -57,10 +56,10 @@
     <div>
       <h2 id="skills-title">会做的事</h2>
       <div class="skills">
-        {#each skills as s}
+        {#each skills as s, gi}
           <div>
             <h3>{s.group}</h3>
-            <ul class="chips">{#each s.items as item}<li>{item}</li>{/each}</ul>
+            <ul class="skill-tags">{#each s.items as item, ii}<li class={`tag ${['orange', 'white', 'sun'][gi]}`} style={`--r:${[-2, 1.5, -1, 2.5, -1.5, 1][ii % 6]}deg`}>{item}</li>{/each}</ul>
           </div>
         {/each}
       </div>
@@ -87,66 +86,89 @@
   .intro {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-    gap: 32px clamp(32px, 6vw, 88px);
+    gap: 40px clamp(32px, 6vw, 88px);
     align-items: center;
-    padding-block: clamp(40px, 6vw, 88px);
+    padding-block: clamp(48px, 6vw, 96px);
   }
   .portrait {
-    margin: 0;
+    margin: 0 auto;
     position: relative;
-    max-width: 380px;
+    max-width: 360px;
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    background: #fff;
+    padding: 14px 14px 0;
+    box-shadow: 0 0 0 1px var(--line), var(--paper-shadow);
+    transform: rotate(-3deg);
   }
   .portrait::before {
     content: '';
     position: absolute;
-    inset: 18px -18px -18px 18px;
-    background: var(--accent);
-    z-index: -1;
+    top: -16px;
+    left: 50%;
+    width: 120px;
+    height: 32px;
+    background: rgba(255, 226, 122, 0.85);
+    transform: translateX(-50%) rotate(4deg);
   }
   .portrait img {
     width: 100%;
     height: auto;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: center 20%;
+  }
+  .portrait figcaption {
+    padding: 12px 4px 16px;
+    text-align: center;
+    font: 400 22px/1.2 var(--display);
   }
   .role {
-    color: var(--accent-ink);
+    display: inline-block;
+    padding: 2px 14px;
+    border-radius: 10px;
+    background: var(--sun);
     font-weight: 600;
+    transform: rotate(-2deg);
   }
   h1 {
-    margin-top: 8px;
+    margin-top: 14px;
     display: flex;
     align-items: baseline;
-    gap: 16px;
+    gap: 18px;
     flex-wrap: wrap;
+    font-size: clamp(64px, 8vw, 112px);
+    line-height: 1;
   }
   .en {
-    font: 400 clamp(20px, 2vw, 26px) / 1 Georgia, serif;
-    color: var(--muted);
-    letter-spacing: 0;
+    font: 400 clamp(26px, 2.6vw, 36px) / 1 var(--display);
+    color: var(--accent-ink);
   }
   .motto {
-    margin-top: 16px;
-    font-family: var(--serif);
-    font-size: clamp(18px, 1.8vw, 22px);
-    line-height: 1.6;
+    margin-top: 18px;
+    font: 400 clamp(21px, 2vw, 26px) / 1.5 var(--display);
   }
   .paras {
     margin-top: 24px;
     display: grid;
     gap: 14px;
     max-width: 38em;
-    color: #3b4043;
+    color: #3a3946;
   }
   .how {
     display: grid;
     gap: 40px;
+    padding-top: 0;
+  }
+  .now-band {
+    padding-top: 0;
   }
   .now {
     margin-top: 32px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
+    gap: clamp(18px, 2.4vw, 32px);
   }
   .two {
     display: grid;
@@ -156,40 +178,52 @@
   .skills {
     margin-top: 24px;
     display: grid;
-    gap: 22px;
+    gap: 26px;
   }
   .skills h3 {
-    font-size: 17px;
-    margin-bottom: 10px;
+    font-size: 22px;
+    margin-bottom: 12px;
   }
-  .skills .chips li {
-    border-color: rgba(32, 35, 38, 0.28);
-    color: var(--ink);
-    background: rgba(255, 255, 255, 0.35);
+  .skill-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 10px;
+  }
+  .skill-tags .tag {
+    font-size: 15px;
+  }
+  .skill-tags .tag.white {
+    --t: var(--ink);
   }
   .edu {
     margin-top: 24px;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 16px;
-    border-top: 1px solid rgba(32, 35, 38, 0.3);
-    padding-top: 16px;
+    gap: 18px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--paper-shadow);
   }
   .edu-time {
-    font: 700 22px/1.3 var(--serif);
+    font: 400 40px/1 var(--display);
     color: var(--accent-ink);
+  }
+  .edu h3 {
+    font-size: 24px;
   }
   .edu p {
     margin-top: 4px;
   }
   .edu-detail {
     font-size: 14px;
-    color: #3d4246;
+    color: var(--muted);
   }
   @media (max-width: 860px) {
-    .now {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    .now,
     .two {
       grid-template-columns: minmax(0, 1fr);
     }

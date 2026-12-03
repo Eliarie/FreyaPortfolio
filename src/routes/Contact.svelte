@@ -10,6 +10,9 @@
   let message = '';
   let copied = false;
 
+  const d = new Date();
+  const today = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+
   $: mailto =
     `mailto:${profile.email}?subject=${encodeURIComponent(`【${topic}】来自${name || '网站访客'}`)}` +
     `&body=${encodeURIComponent(message)}`;
@@ -18,7 +21,6 @@
     copied = await copyText(profile.email);
     if (copied) setTimeout(() => (copied = false), 2000);
   }
-
 </script>
 
 <svelte:head>
@@ -27,85 +29,106 @@
 
 <section class="wrap contact">
   <div class="info">
-    <h1>联系我</h1>
-    <p class="lead">带班里遇到的问题、对工具的意见、合作邀请，都可以写信给我。我通常在一周内回复。</p>
+    <h1>写张明信片<br />给我</h1>
+    <p class="lead">带班里遇到的问题、对工具的意见、合作邀请，都可以写来。我通常在一周内回复。</p>
 
     <div class="email">
-      <span class="label">邮箱</span>
+      <span class="label">或者直接发邮件</span>
       <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      <button type="button" class="btn ghost small" on:click={copyEmail}>{copied ? '已复制' : '复制邮箱'}</button>
+      <button type="button" class="btn small ghost" on:click={copyEmail}>{copied ? '已复制' : '复制邮箱'}</button>
     </div>
 
     <dl class="channels">
-      {#each profile.channels as c}
+      {#each profile.channels as c, i}
         <div>
           <dt>{c.label}</dt>
-          <dd><strong>{c.value}</strong><span>{c.note}</span></dd>
+          <dd><span class={`tag ${i ? 'sky' : 'orange'}`} style={`--r:${i ? 2 : -2}deg`}>{c.value}</span><span class="note">{c.note}</span></dd>
         </div>
       {/each}
     </dl>
-    <div class="contact-follow"><FollowCard /></div>
   </div>
 
-  <form class="compose" on:submit|preventDefault={() => (window.location.href = mailto)}>
-    <h2>写一封信</h2>
-    <label for="c-name">怎么称呼你</label>
-    <input id="c-name" type="text" bind:value={name} autocomplete="name" placeholder="比如：李老师" />
+  <form class="send" on:submit|preventDefault={() => (window.location.href = mailto)}>
+    <div class="postcard">
+      <div class="message">
+        <fieldset class="topics">
+          <legend>想聊什么</legend>
+          {#each topics as t, i}
+            <label class="topic">
+              <input type="radio" name="topic" value={t} bind:group={topic} />
+              <span style={`--r:${[-2, 1.5, -1, 2][i]}deg`}>{t}</span>
+            </label>
+          {/each}
+        </fieldset>
+        <label class="field-label" for="c-message">内容</label>
+        <textarea id="c-message" rows="7" bind:value={message} required placeholder="孩子的年龄、发生了什么、你已经试过什么，写得越具体越好聊。"></textarea>
+      </div>
 
-    <label for="c-topic">想聊什么</label>
-    <select id="c-topic" bind:value={topic}>
-      {#each topics as t}<option>{t}</option>{/each}
-    </select>
-
-    <label for="c-message">内容</label>
-    <textarea id="c-message" rows="6" bind:value={message} required placeholder="孩子的年龄、发生了什么、你已经试过什么，写得越具体越好聊。"></textarea>
-
-    <button type="submit" class="btn">用邮件应用发送</button>
-    <p class="hint">点击后会打开你的邮件应用，内容已经填好，确认后发送即可。</p>
+      <div class="address">
+        <div class="stamp" aria-hidden="true">
+          <div><b>F.</b><small>带班问题</small></div>
+        </div>
+        <div class="postmark" aria-hidden="true"><span>{today}</span></div>
+        <div class="lines">
+          <p><span>寄给</span><strong>{profile.name}</strong></p>
+          <p><span>地址</span><strong class="mail">{profile.email}</strong></p>
+          <p>
+            <label for="c-name">来自</label>
+            <input id="c-name" type="text" bind:value={name} autocomplete="name" placeholder="比如：李老师" />
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="send-row">
+      <button type="submit" class="btn orange">寄出这张明信片</button>
+      <p class="hint">会打开你的邮件应用，内容已经填好，确认后发送即可。</p>
+    </div>
   </form>
 </section>
 
-<SiteFooter />
+<section class="wrap follow-row"><FollowCard /></section>
+
+<SiteFooter simple />
 
 <style>
   .contact {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 48px clamp(32px, 6vw, 96px);
-    padding-block: clamp(48px, 7vw, 96px);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: 48px clamp(32px, 5vw, 80px);
+    padding-block: clamp(40px, 6vw, 88px) 0;
     align-items: start;
+  }
+  h1 {
+    font-size: clamp(48px, 6vw, 80px);
   }
   .lead {
     margin-top: 18px;
   }
   .email {
     margin-top: 36px;
-    padding-top: 16px;
-    border-top: 2px solid var(--ink);
     display: grid;
-    gap: 10px;
+    gap: 8px;
     justify-items: start;
   }
   .email a {
-    font: 700 clamp(24px, 3vw, 34px) / 1.2 var(--serif);
+    font: 400 clamp(26px, 2.8vw, 36px) / 1.2 var(--display);
     text-decoration: none;
-    border-bottom: 2px solid var(--accent);
+    background: linear-gradient(var(--accent), var(--accent)) left 92% / 100% 6px no-repeat;
     overflow-wrap: anywhere;
   }
-  .small {
-    min-height: 40px;
-    font-size: 14px;
-    padding: 0 16px;
+  .email .btn {
+    margin-top: 6px;
   }
   .channels {
-    margin: 32px 0 0;
+    margin: 36px 0 0;
+    display: grid;
+    gap: 18px;
   }
   .channels div {
     display: grid;
-    grid-template-columns: 5em minmax(0, 1fr);
+    grid-template-columns: 4em minmax(0, 1fr);
     gap: 12px;
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
+    align-items: center;
   }
   dt {
     color: var(--muted);
@@ -115,64 +138,229 @@
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
-    align-items: baseline;
+    gap: 6px 14px;
+    align-items: center;
   }
-  dd span {
+  dd .tag {
+    font: 400 22px/1.2 var(--display);
+  }
+  .note {
     font-size: 14px;
     color: var(--muted);
   }
-  .contact-follow {
-    margin-top: 28px;
-  }
-  .compose {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: clamp(22px, 3vw, 36px);
+
+  /* 明信片 */
+  .postcard {
     display: grid;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--line), 0 24px 40px -28px rgba(23, 22, 28, 0.45);
+    position: relative;
   }
-  .compose h2 {
-    font-size: 26px;
-    margin-bottom: 10px;
+  .message {
+    padding: clamp(22px, 3vw, 36px);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
   }
-  label {
+  .topics {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 8px;
+  }
+  legend,
+  .field-label {
     font-size: 14px;
     font-weight: 600;
-    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 0;
   }
-  input,
-  select,
+  .topic input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .topic span {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--grey-paper);
+    font-size: 14px;
+    cursor: pointer;
+    transform: rotate(var(--r));
+    transition: background 0.15s, transform 0.15s;
+  }
+  .topic span:hover {
+    transform: rotate(0deg);
+  }
+  .topic input:checked + span {
+    background: var(--accent);
+    font-weight: 600;
+    box-shadow: var(--paper-shadow);
+  }
+  .topic input:focus-visible + span {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+  }
+  .field-label {
+    margin-top: 24px;
+  }
   textarea {
+    flex: 1;
     width: 100%;
-    font-size: 16px;
-    padding: 11px 12px;
-    border: 1px solid var(--line-strong);
-    background: #fff;
-    border-radius: 0;
-  }
-  textarea {
+    min-height: 224px;
+    border: 0;
     resize: vertical;
-    line-height: 1.6;
+    padding: 0 2px;
+    font-size: 16px;
+    line-height: 32px;
+    background: repeating-linear-gradient(transparent 0 31px, var(--line-strong) 31px 32px);
+    background-attachment: local;
   }
-  input:focus,
-  select:focus,
+  textarea:focus,
+  .lines input:focus {
+    outline: none;
+  }
   textarea:focus {
-    outline: 2px solid var(--accent);
-    outline-offset: 0;
-    border-color: transparent;
+    background-image: repeating-linear-gradient(transparent 0 31px, var(--accent) 31px 32px);
   }
-  .compose .btn {
-    margin-top: 18px;
-    justify-self: start;
+  .address {
+    position: relative;
+    padding: clamp(22px, 3vw, 36px);
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
   }
-  .hint {
-    font-size: 13px;
+  .stamp {
+    align-self: flex-end;
+    width: 104px;
+    height: 124px;
+    padding: 6px;
+    background: radial-gradient(circle, transparent 3px, var(--accent) 3.5px) -6px -6px / 12px 12px;
+    transform: rotate(3deg);
+  }
+  .stamp div {
+    height: 100%;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    align-content: center;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+  }
+  .stamp b {
+    font: 400 46px/1 var(--display);
+  }
+  .stamp small {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .postmark {
+    position: absolute;
+    top: clamp(48px, 6vw, 64px);
+    right: clamp(96px, 11vw, 130px);
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid rgba(91, 75, 219, 0.55);
+    display: grid;
+    place-items: center;
+    transform: rotate(-14deg);
+    color: rgba(91, 75, 219, 0.85);
+    font: 400 15px/1 var(--display);
+    box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 7px rgba(91, 75, 219, 0.4);
+  }
+  .lines {
+    margin-top: auto;
+    display: grid;
+    gap: 6px;
+  }
+  .lines p {
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr);
+    align-items: end;
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line-strong);
+    min-height: 48px;
+  }
+  .lines span,
+  .lines label {
+    font-size: 14px;
     color: var(--muted);
   }
-  @media (max-width: 800px) {
+  .lines strong {
+    font: 400 24px/1.2 var(--display);
+  }
+  .lines .mail {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+  .lines input {
+    border: 0;
+    padding: 0;
+    font-size: 17px;
+    background: transparent;
+    width: 100%;
+  }
+  .lines p:focus-within {
+    border-bottom-color: var(--accent);
+  }
+  .send-row {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+  }
+  .hint {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .follow-row {
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  @media (max-width: 960px) {
     .contact {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .postcard {
+      grid-template-columns: minmax(0, 1fr);
+      transform: none;
+    }
+    .address {
+      order: -1;
+      min-height: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .stamp {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 76px;
+      height: 92px;
+    }
+    .stamp b {
+      font-size: 32px;
+    }
+    .postmark {
+      top: 54px;
+      right: 80px;
+      width: 72px;
+      height: 72px;
+      font-size: 12px;
+    }
+    .lines {
+      margin-top: 112px;
+    }
+    .message {
+      border-right: 0;
     }
   }
 </style>

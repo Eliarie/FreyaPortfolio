@@ -1,28 +1,42 @@
-/* VOICE   个人作品集：安静、可信、有一点手作感
-   IDEA    一本教师的成长档案册：纸色底、墨色字、她一直在用的橙色做批注
-   PICTURE 首页的探索场；七种力的灯泡；作品页的项目档案
-   COLOUR  纸 #f0eee8，墨 #202326，批注橙 #dd4b26，鼠尾草绿色带 #d9dfc3，紫 #6f67a6 只给“外在扩散”
-   TYPE    标题用中文宋体系（Noto Serif SC / 宋体），正文用系统黑体
-   LAYOUT  内容最宽 1240px；色带通栏；手机上单列，顺序为标题、主图、内容 */
+/* VOICE   一线幼儿教师的作品集：明亮、温暖、有手作感，但是大人的作品
+   IDEA    幼儿园教室的作品墙：白墙上贴着彩色卡纸剪的标签、拍立得照片和便签，可以拿起来重新摆
+   PICTURE 首页的作品墙拼贴（照片 + 她自己的五句话标签，可拖动）；联系页是一张可以写的明信片
+   COLOUR  白墙 #fff，墨 #17161c，柿子橙 #ff5a1f 做大色块，天蓝 #a9d1ec 辅助，紫 #5b4bdb 点睛，便签黄 #ffe27a
+   TYPE    标题“得意黑”（只含本站用字的子集，缺字退回系统黑体），正文系统黑体
+   LAYOUT  内容最宽 1240px，色带通栏；电脑上标题在左、作品墙在右；手机上标题、作品墙、按钮依次排下 */
+
+@font-face {
+  font-family: 'Smiley Sans';
+  src: url('/fonts/smiley-sans.woff2') format('woff2');
+  font-display: swap;
+}
 
 :root {
-  --bg: #f0eee8;
-  --paper: #f8f6f1;
-  --ink: #202326;
-  --muted: #5d6265;
-  --line: rgba(32, 35, 38, 0.16);
-  --line-strong: rgba(32, 35, 38, 0.42);
-  --accent: #dd4b26;
-  --accent-ink: #b23a1b;
-  --sage: #d9dfc3;
-  --sage-deep: #c6cfa8;
-  --violet: #6f67a6;
-  --night: #202326;
+  --bg: #ffffff;
+  --ink: #17161c;
+  --muted: #5a5866;
+  --line: rgba(23, 22, 28, 0.12);
+  --line-strong: rgba(23, 22, 28, 0.36);
+  --accent: #ff5a1f;
+  --accent-ink: #c8400c;
+  --sky: #a9d1ec;
+  --sky-soft: #e4f1fa;
+  --violet: #5b4bdb;
+  --violet-soft: #e9e6ff;
+  --sun: #ffe27a;
+  --grey-paper: #ececf0;
+  /* 旧变量名：七种力详情页等仍在用 */
+  --paper: #f7f7f9;
+  --sage: var(--sky-soft);
+  --sage-deep: var(--sky);
+  --night: #17161c;
+  --display: 'Smiley Sans', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
     'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
   --wrap: 1240px;
   --gutter: max(5vw, 16px);
+  --paper-shadow: 0 1px 0 rgba(23, 22, 28, 0.06), 0 10px 18px -12px rgba(23, 22, 28, 0.35);
   color-scheme: light;
 }
 
@@ -43,7 +57,7 @@ body {
   min-width: 320px;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.7 var(--sans);
+  font: 16px/1.75 var(--sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -67,31 +81,35 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--violet);
   outline-offset: 3px;
+}
+
+::selection {
+  background: var(--sun);
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0;
   margin: 0;
 }
 
 h1 {
-  font-size: clamp(36px, 5.2vw, 60px);
+  font-size: clamp(44px, 6vw, 76px);
 }
 
 h2 {
-  font-size: clamp(26px, 3vw, 38px);
+  font-size: clamp(30px, 3.4vw, 44px);
 }
 
 h3 {
-  font-size: 21px;
-  line-height: 1.35;
+  font-size: 24px;
+  line-height: 1.25;
 }
 
 p {
@@ -106,23 +124,31 @@ p {
 }
 
 .band {
-  padding-block: clamp(48px, 7vw, 96px);
+  padding-block: clamp(56px, 8vw, 112px);
 }
 
 .band.sage {
-  background: var(--sage);
+  background: var(--violet-soft);
+}
+
+.band.sky {
+  background: var(--sky-soft);
+}
+
+.band.orange {
+  background: var(--accent);
 }
 
 .band.night {
   background: var(--night);
-  color: var(--bg);
+  color: #fff;
 }
 
 .lead {
-  font-size: clamp(17px, 1.5vw, 19px);
-  line-height: 1.75;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.8;
   color: var(--muted);
-  max-width: 36em;
+  max-width: 34em;
 }
 
 .label {
@@ -130,6 +156,7 @@ p {
   color: var(--muted);
 }
 
+/* 文字链接：下面一条橙色的粗笔画 */
 .arrow-link {
   display: inline-flex;
   align-items: center;
@@ -137,46 +164,54 @@ p {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 100% 3px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.25s, color 0.2s;
 }
 
 .arrow-link::after {
   content: '→';
-  color: var(--accent);
   transition: transform 0.2s;
 }
 
 .arrow-link:hover {
   color: var(--accent-ink);
-  border-color: var(--accent);
 }
 
 .arrow-link:hover::after {
   transform: translateX(3px);
 }
 
+/* 按钮：圆角胶囊，像剪出来的卡纸 */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 46px;
-  padding: 0 22px;
-  border: 1px solid var(--ink);
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
   background: var(--ink);
-  color: var(--bg);
+  color: #fff;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.orange {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--ink);
 }
 
 .btn.ghost {
@@ -186,9 +221,37 @@ p {
 
 .btn.ghost:hover {
   background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  color: #fff;
 }
+
+.btn.small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* 卡纸标签：网站反复用到的小东西 */
+.tag {
+  --c: var(--grey-paper);
+  --t: var(--ink);
+  --r: 0deg;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.3em 0.85em;
+  border-radius: 10px;
+  background: var(--c);
+  color: var(--t);
+  transform: rotate(var(--r));
+  box-shadow: var(--paper-shadow);
+  white-space: nowrap;
+}
+
+.tag.orange { --c: var(--accent); --t: var(--ink); }
+.tag.sky { --c: var(--sky); }
+.tag.violet { --c: var(--violet); --t: #fff; }
+.tag.sun { --c: var(--sun); }
+.tag.white { --c: #fff; --t: var(--violet); box-shadow: var(--paper-shadow), inset 0 0 0 1px var(--line); }
 
 .status {
   display: inline-flex;
@@ -212,14 +275,14 @@ p {
 }
 
 .status.live::before {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: #2fb36d;
+  border-color: #2fb36d;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -227,9 +290,10 @@ p {
 
 .chips li {
   font-size: 13px;
-  padding: 2px 10px;
-  border: 1px solid var(--line);
-  color: var(--muted);
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--grey-paper);
+  color: var(--ink);
   white-space: nowrap;
 }
 

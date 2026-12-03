@@ -14,10 +14,11 @@
 
   const liveCount = projects.filter((p) => p.live).length;
   const figures = [
-    { n: projects.length, label: '个工具与项目' },
-    { n: liveCount, label: '个已经上线' },
-    { n: studies.length, label: '项研究与课程实践' },
+    { n: projects.length, label: '个工具与项目', tone: 'orange', r: -4 },
+    { n: liveCount, label: '个已经上线', tone: 'sky', r: 3 },
+    { n: studies.length, label: '项研究与课程实践', tone: 'sun', r: -2 },
   ];
+  const tones = ['orange', 'sky', 'sun', 'violet'];
 </script>
 
 <svelte:head>
@@ -34,15 +35,15 @@
   </div>
   <dl class="figures">
     {#each figures as f}
-      <div><dt>{f.label}</dt><dd>{f.n}</dd></div>
+      <div class={`sticker ${f.tone}`} style={`--r:${f.r}deg`}><dt>{f.label}</dt><dd>{f.n}</dd></div>
     {/each}
   </dl>
 </section>
 
 <section class="wrap tools" aria-labelledby="tools-title">
   <h2 id="tools-title" class="section-title">做给老师用的工具</h2>
-  {#each projects as project (project.slug)}
-    <ProjectCard {project} row />
+  {#each projects as project, i (project.slug)}
+    <ProjectCard {project} tone={tones[i % tones.length]} row />
   {/each}
 </section>
 
@@ -53,9 +54,9 @@
       <p>读书和实习期间的研究论文、课程和支教项目。点开能看到原始的教案、论文和演示。</p>
     </div>
     <div class="studies">
-      {#each studies as s}
+      {#each studies as s, i}
         {@const comp = findCompetency(s.competency)}
-        <article class="study">
+        <article class="study" style={`--r:${[-2, 1.5, -1, 2, -1.5][i % 5]}deg`}>
           <div class="thumb"><img src={s.image} alt="" loading="lazy" /></div>
           <p class="kind">{s.kind}</p>
           <h3>{s.title}</h3>
@@ -75,67 +76,96 @@
 <style>
   .head {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: 32px 64px;
-    align-items: end;
-    padding-block: clamp(48px, 7vw, 96px) clamp(32px, 4vw, 56px);
+    align-items: center;
+    padding-block: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 56px);
   }
   .head .lead {
     margin-top: 18px;
   }
   .figures {
     margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 2px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: flex-end;
   }
-  .figures div {
+  .sticker {
+    --c: var(--accent);
+    width: clamp(120px, 11vw, 150px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--c);
     display: flex;
     flex-direction: column-reverse;
-    gap: 4px;
-    padding: 14px 12px 0 0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    transform: rotate(var(--r));
+    box-shadow: var(--paper-shadow);
   }
+  .sticker.sky { --c: var(--sky); }
+  .sticker.sun { --c: var(--sun); }
   dd {
     margin: 0;
-    font: 700 clamp(44px, 5vw, 64px) / 1 var(--serif);
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
+    font: 400 clamp(48px, 5vw, 64px) / 1 var(--display);
   }
   dt {
-    font-size: 14px;
-    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 600;
   }
   .tools {
     padding-bottom: clamp(56px, 7vw, 96px);
   }
   .section-title {
-    margin: 24px 0 8px;
+    margin: 16px 0 12px;
   }
   .studies-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 16px 64px;
     align-items: end;
-    margin-bottom: 36px;
+    margin-bottom: 44px;
   }
   .studies-head p {
-    color: #3d4246;
+    color: #2b3a46;
     max-width: 32em;
   }
   .studies {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 32px 24px;
+    gap: 40px 28px;
   }
   .study {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    background: #fff;
+    padding: 10px 10px 18px;
+    box-shadow: var(--paper-shadow);
+    transform: rotate(var(--r));
+    transition: transform 0.25s;
+    position: relative;
+  }
+  .study::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 72px;
+    height: 24px;
+    background: rgba(255, 226, 122, 0.85);
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  .study:hover {
+    transform: rotate(0deg) translateY(-4px);
   }
   .thumb {
     aspect-ratio: 4 / 3;
     background: var(--paper);
-    border: 1px solid rgba(32, 35, 38, 0.18);
     overflow: hidden;
     margin-bottom: 8px;
   }
@@ -146,16 +176,22 @@
     object-position: top center;
   }
   .kind,
+  .time,
+  .study h3,
+  .study-links {
+    padding-inline: 4px;
+  }
+  .kind,
   .time {
     font-size: 13px;
-    color: #3d4246;
+    color: var(--muted);
   }
   .study h3 {
-    font-size: 18px;
+    font-size: 20px;
   }
   .study-links {
     margin-top: auto;
-    padding-top: 6px;
+    padding-top: 8px;
     display: flex;
     flex-wrap: wrap;
     gap: 4px 16px;
@@ -165,12 +201,15 @@
     color: var(--ink);
     font-weight: 600;
     text-decoration: none;
-    border-bottom: 1px solid var(--accent);
+    background: linear-gradient(var(--accent), var(--accent)) left bottom / 100% 2px no-repeat;
   }
   @media (max-width: 760px) {
     .head,
     .studies-head {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .figures {
+      justify-content: flex-start;
     }
   }
 </style>
